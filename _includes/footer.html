@@ -1,3 +1,42 @@
-<footer class="site-footer">
-  <a href="/"><img class="logo" src="/images/logo-spring.png" alt="Spring Logo"></a>
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-top">
+      <a class="nav-brand" href="{{ '/' | relative_url }}">
+        <img src="{{ '/images/logo-petclinic.svg' | relative_url }}" alt="Spring PetClinic Community logo" width="30" height="30">
+        <span>The Spring PetClinic Community</span>
+      </a>
+      <ul class="footer-links">
+        <li><a href="{{ '/docs/forks.html' | relative_url }}">All Forks</a></li>
+        <li><a href="{{ '/docs/resources.html' | relative_url }}">Resources</a></li>
+        <li><a href="{{ '/docs/' | relative_url }}">Docs</a></li>
+        <li><a href="{{ site.github_org }}" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="{{ site.discussions_url }}" target="_blank" rel="noopener noreferrer">Discussions</a></li>
+        <li><a href="{{ site.dockerhub_url }}" target="_blank" rel="noopener noreferrer">Docker Hub</a></li>
+        <li><a href="{{ site.demo_url }}" target="_blank" rel="noopener noreferrer">Live Demo</a></li>
+      </ul>
+    </div>
+    <p class="footer-legal">
+      All Spring PetClinic implementations are open-source software released under the <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer" style="color:#cbd5e1;">Apache 2.0 License</a>.
+      The Spring PetClinic Community is an independent open-source community.
+      Spring, Spring Boot, Spring Framework, Spring Cloud, and Spring AI are trademarks of Broadcom Inc. and/or its subsidiaries.
+    </p>
+  </div>
 </footer>
+
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+  <div class="lightbox-dialog">
+    <div class="lightbox-head">
+      <strong id="lightbox-title">Preview</strong>
+      <button id="lightbox-close" class="lightbox-close" type="button">Esc ✕</button>
+    </div>
+    <div id="lightbox-body" class="lightbox-body">
+      <img id="lightbox-img" src="" alt="">
+    </div>
+    <div class="lightbox-foot">
+      <span id="lightbox-desc"></span>
+      <a id="lightbox-link" href="#" target="_blank" rel="noopener noreferrer"></a>
+    </div>
+  </div>
+</div>
+
+<script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>

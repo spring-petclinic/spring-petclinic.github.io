@@ -1,27 +1,21 @@
 ---
 layout: default
 ---
-
-<div id="docs" class="site-width">
-
-  <div class="docs-menu">
-
-    {% include docs-project-menu.html project=currentProject tag=currentVersion %}
-
-    <div class="docs-menu-filler"></div>
-
-  </div>
-
-  <div class="docs-content">
-
-    <div class="docs-actions">
-
-      <a class="mdl-button mdl-js-button mdl-button--raised mdl-button--accent" href="{{site.github}}{{page.name}}">Edit on Github</a>
-
+<section class="page-banner">
+  <div class="container page-banner-inner">
+    <div>
+      <div class="page-breadcrumb">
+        <a href="{{ '/' | relative_url }}">Home</a> / <a href="{{ '/docs/' | relative_url }}">Docs</a>{% if page.title and page.title != "Documentation" %} / {{ page.title }}{% endif %}
+      </div>
+      <h1>{{ page.heading | default: page.title }}</h1>
+      {% if page.subtitle %}<p>{{ page.subtitle }}</p>{% endif %}
     </div>
-
-    {{ content }}
-
+    {% if page.edit_path %}
+      <a class="btn btn-outline-dark btn-sm" href="https://github.com/spring-petclinic/spring-petclinic.github.io/edit/master/{{ page.edit_path }}" target="_blank" rel="noopener noreferrer">{{ page.edit_label | default: "Edit on GitHub" }}</a>
+    {% else %}
+      <a class="btn btn-outline-dark btn-sm" href="{{ site.github }}{{ page.name }}" target="_blank" rel="noopener noreferrer">Edit on GitHub</a>
+    {% endif %}
   </div>
+</section>
 
-</div>
+{{ content }}

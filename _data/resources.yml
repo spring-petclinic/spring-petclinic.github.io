@@ -1,0 +1,407 @@
+topics:
+  - id: ai
+    label: "AI & Agentic Java"
+    description: "Building chatbots, RAG pipelines, and AI coding workflows with Spring PetClinic."
+  - id: jvm
+    label: "JVM, Startup & Performance"
+    description: "JDK startup improvements, Project Leyden, GraalVM native images, memory profiling, and Green IT benchmarks."
+  - id: cloud
+    label: "Kubernetes, Docker & Cloud"
+    description: "Containerizing and deploying PetClinic across Docker, Kubernetes, Helm, OpenShift, Azure, and Google Cloud."
+  - id: observability
+    label: "Observability & OpenTelemetry"
+    description: "Distributed tracing, metrics, and APM instrumentation on Spring Boot and microservices."
+  - id: architecture
+    label: "Architecture, Data & Alternative Stacks"
+    description: "Production practices, SQL/NoSQL migrations, jOOQ, GraphQL, Vaadin, Quarkus, and Open Liberty."
+  - id: tooling
+    label: "Tooling, Security & Reference Guides"
+    description: "Automated migrations with OpenRewrite, DAST security testing, synthetic data generation, and architecture slides."
+
+items:
+  # =========================================================================
+  # AI & AGENTIC JAVA
+  # =========================================================================
+  - title: "Transform your AI coding agent into a deterministic Java Spring expert"
+    url: "https://thenewstack.io/deterministic-ai-spring-upgrades/"
+    author: "Raquel Pau (Broadcom)"
+    source: "The New Stack"
+    year: 2025
+    topic: ai
+    lang: en
+    featured: false
+
+  - title: "Deploy an AI-enabled Spring PetClinic on Azure Container Apps (Lab Series)"
+    url: "https://azure-samples.github.io/java-on-aca/"
+    author: "Microsoft Azure Samples"
+    source: "Microsoft"
+    year: 2025
+    topic: ai
+    lang: en
+    featured: false
+
+  - title: "Integrating a Chatbot into a Java webapp with LangChain4j"
+    url: "https://javaetmoi.com/2024/11/integrer-un-chatbot-dans-une-webapp-java-avec-langchain4j/"
+    author: "Antoine Rey"
+    source: "javaetmoi.com"
+    year: 2024
+    topic: ai
+    lang: fr
+    featured: false
+
+  - title: "AI Meets Spring PetClinic: Implementing an AI Assistant with Spring AI (Part I)"
+    url: "https://spring.io/blog/2024/09/26/ai-meets-spring-petclinic-implementing-an-ai-assistant-with-spring-ai-part-i/"
+    author: "Oded Shopen"
+    source: "spring.io"
+    year: 2024
+    topic: ai
+    lang: en
+    featured: true
+
+  - title: "AI Meets Spring PetClinic: Implementing an AI Assistant with Spring AI (Part II)"
+    url: "https://spring.io/blog/2024/09/27/ai-meets-spring-petclinic-implementing-an-ai-assistant-with-spring-ai-part/"
+    author: "Oded Shopen"
+    source: "spring.io"
+    year: 2024
+    topic: ai
+    lang: en
+    featured: false
+
+  # =========================================================================
+  # JVM, STARTUP & PERFORMANCE
+  # =========================================================================
+  - title: "JEP 545 Moves ZGC Memory Preparation off the Startup Path in JDK 28"
+    url: "https://www.infoq.com/news/2026/11/jep-545-jdk-28/"
+    author: "A N M Bazlur Rahman"
+    source: "InfoQ"
+    year: 2026
+    topic: jvm
+    lang: en
+    featured: true
+
+  - title: "Analyzing JVM Energy Consumption for JDK 21: An Empirical Study"
+    url: "https://ionutbalosin.com/2024/03/analyzing-jvm-energy-consumption-for-jdk-21-an-empirical-study/"
+    author: "Ionut Balosin"
+    source: "ionutbalosin.com"
+    year: 2024
+    topic: jvm
+    lang: en
+    featured: false
+
+  - title: "Evolution of Energy Usage in Spring Boot"
+    url: "https://medium.com/growing-green-software/evolution-of-energy-usage-in-spring-boot-69c7c372dba3"
+    author: "Mirko Stocker"
+    source: "Growing Green Software"
+    year: 2024
+    topic: jvm
+    lang: en
+    featured: false
+
+  - title: "Project Leyden: Premain Case Study on Spring Boot PetClinic"
+    url: "https://openjdk.org/projects/leyden/slides/leyden-premain-petclinic-2023-09-12.pdf"
+    author: "Vladimir Ivanov (Oracle)"
+    source: "OpenJDK"
+    year: 2023
+    topic: jvm
+    lang: en
+    featured: true
+
+  - title: "Tuning Spring PetClinic JPA and Hibernate configuration with Hypersistence Optimizer"
+    url: "https://vladmihalcea.com/spring-petclinic-hypersistence-optimizer/"
+    author: "Vlad Mihalcea"
+    source: "vladmihalcea.com"
+    year: 2022
+    topic: jvm
+    lang: en
+    featured: false
+
+  - title: "GraalVM 21.3.0 native image benchmarks using spring-petclinic-data-jdbc"
+    url: "https://www.graalvm.org/release-notes/21_3/"
+    author: "GraalVM Team"
+    source: "graalvm.org"
+    year: 2021
+    topic: jvm
+    lang: en
+    featured: false
+
+  - title: "Memory Wasted by Spring Boot Application (PetClinic Heap Analysis)"
+    url: "https://dzone.com/articles/memory-wasted-by-spring-boot-application"
+    author: "Ram Lakshmanan"
+    source: "DZone / HeapHero"
+    year: 2020
+    topic: jvm
+    lang: en
+    featured: false
+
+  - title: "Memory footprint of the JVM"
+    url: "https://spring.io/blog/2019/03/11/memory-footprint-of-the-jvm/"
+    author: "Andy Wilkinson"
+    source: "spring.io"
+    year: 2019
+    topic: jvm
+    lang: en
+    featured: false
+
+  - title: "Improving the performance of the Spring PetClinic sample application (Part 1 of 5)"
+    url: "https://blog.ippon.fr/2013/03/11/improving-the-performance-of-the-spring-petclinic-sample-application-part-1-of-5/"
+    author: "Julien Dubois (Ippon)"
+    source: "Ippon Blog"
+    year: 2013
+    topic: jvm
+    lang: en
+    featured: false
+
+  # =========================================================================
+  # KUBERNETES, DOCKER & CLOUD
+  # =========================================================================
+  - title: "Containerizing a Legendary PetClinic App Built with Spring Boot"
+    url: "https://www.docker.com/blog/containerizing-a-legendary-petclinic-app-built-with-spring-boot/"
+    author: "Docker Team"
+    source: "Docker Blog"
+    year: 2023
+    topic: cloud
+    lang: en
+    featured: false
+
+  - title: "Deploying a Java App in Kubernetes"
+    url: "https://www.opensourceforu.com/2023/02/deploying-a-java-app-in-kubernetes/"
+    author: "Mitesh Soni"
+    source: "Open Source For You"
+    year: 2023
+    topic: cloud
+    lang: en
+    featured: false
+
+  - title: "Spring PetClinic and the Developer Sandbox for Red Hat OpenShift"
+    url: "https://redhat-developer-demos.github.io/spring-petclinic/"
+    author: "Red Hat"
+    source: "Red Hat Developer"
+    year: 2023
+    topic: cloud
+    lang: en
+    featured: false
+
+  - title: "Connecting a Spring Boot Application to YugabyteDB Managed and Deploying It on GKE"
+    url: "https://www.yugabyte.com/blog/connecting-a-spring-boot-application-to-yugabyte-cloud-and-deploying-it-on-google-kubernetes-engine-gke/"
+    author: "Suda Srinivasan"
+    source: "Yugabyte"
+    year: 2023
+    topic: cloud
+    lang: en
+    featured: false
+
+  - title: "PetClinic hosted by Azure Spring Apps"
+    url: "https://learn.microsoft.com/en-us/azure/spring-apps/quickstart-sample-app-introduction?tabs=basic-standard-tier&pivots=programming-language-java"
+    author: "Microsoft Learn"
+    source: "Microsoft"
+    year: 2023
+    topic: cloud
+    lang: en
+    featured: false
+
+  - title: "Working with Microservices: Running a Java app with 10 Microservices on a Dev Server"
+    url: "https://cmakkaya.medium.com/working-with-microservices-1-running-a-java-app-that-consists-of-10-microservice-on-a-development-5de2f2b3c758"
+    author: "Cumhur Akkaya"
+    source: "Medium"
+    year: 2022
+    topic: cloud
+    lang: en
+    featured: false
+
+  - title: "Spring PetClinic using Cloud SQL"
+    url: "https://codelabs.developers.google.com/codelabs/cloud-spring-petclinic-cloudsql/index.html"
+    author: "Google Cloud"
+    source: "Google Codelabs"
+    year: 2022
+    topic: cloud
+    lang: en
+    featured: false
+
+  - title: "Spring into Kubernetes: Part 1"
+    url: "https://tech.paulcz.net/blog/spring-into-kubernetes-part-1/"
+    author: "Paul Czarkowski (IBM)"
+    source: "tech.paulcz.net"
+    year: 2020
+    topic: cloud
+    lang: en
+    featured: false
+
+  - title: "Spring into Kubernetes: Part 2 (Deploying with Helm)"
+    url: "https://tech.paulcz.net/blog/spring-into-kubernetes-part-2/"
+    author: "Paul Czarkowski (IBM)"
+    source: "tech.paulcz.net"
+    year: 2020
+    topic: cloud
+    lang: en
+    featured: false
+
+  # =========================================================================
+  # OBSERVABILITY & OPENTELEMETRY
+  # =========================================================================
+  - title: "Monitor your Spring Boot application with OpenTelemetry and SigNoz"
+    url: "https://signoz.io/blog/opentelemetry-spring-boot/"
+    author: "Ankit Anand"
+    source: "SigNoz"
+    year: 2023
+    topic: observability
+    lang: en
+    featured: false
+
+  - title: "Spring Boot Monitoring with Open-Source Tools"
+    url: "https://signoz.io/blog/spring-boot-monitoring/"
+    author: "Leigh Finch"
+    source: "SigNoz"
+    year: 2023
+    topic: observability
+    lang: en
+    featured: false
+
+  - title: "Getting Started with OpenTelemetry: KinD, Jaeger and the Spring PetClinic Application"
+    url: "https://outshift.cisco.com/blog/in-depth-tech/getting-started-with-opentelemetry"
+    author: "Shannon McFarland"
+    source: "Cisco Outshift"
+    year: 2023
+    topic: observability
+    lang: en
+    featured: false
+
+  - title: "How to monitor Spring Boot apps with Elastic APM Java Agent"
+    url: "https://learn.microsoft.com/en-us/azure/spring-apps/how-to-elastic-apm-java-agent-monitor"
+    author: "Microsoft Learn"
+    source: "Microsoft"
+    year: 2022
+    topic: observability
+    lang: en
+    featured: false
+
+  - title: "AppDynamics: Java Spring PetClinic and MySQL configured for monitoring"
+    url: "https://fabianlee.org/2017/01/15/appdynamics-java-spring-petclinic-and-mysql-configured-for-monitoring/"
+    author: "Fabian Lee"
+    source: "fabianlee.org"
+    year: 2017
+    topic: observability
+    lang: en
+    featured: false
+
+  # =========================================================================
+  # ARCHITECTURE, DATA & ALTERNATIVE STACKS
+  # =========================================================================
+  - title: "How I write production-ready Spring Boot applications"
+    url: "https://www.wimdeblauwe.com/blog/2025/06/24/how-i-write-production-ready-spring-boot-applications/"
+    author: "Wim Deblauwe"
+    source: "wimdeblauwe.com"
+    year: 2025
+    topic: architecture
+    lang: en
+    featured: true
+
+  - title: "From Spring Data JPA to jOOQ"
+    url: "https://javaetmoi.com/2025/06/de-spring-data-jpa-a-jooq/"
+    author: "Antoine Rey"
+    source: "javaetmoi.com"
+    year: 2025
+    topic: architecture
+    lang: fr
+    featured: false
+
+  - title: "Spring PetClinic under Quarkus extensions"
+    url: "https://javaetmoi.com/2025/04/spring-petclinic-sous-extensions-quarkus/"
+    author: "Antoine Rey"
+    source: "javaetmoi.com"
+    year: 2025
+    topic: architecture
+    lang: fr
+    featured: false
+
+  - title: "Running a Spring Boot 3.x application WAR file on Open Liberty"
+    url: "https://openliberty.io/blog/2024/05/01/spring-boot-3.html"
+    author: "Chuck Bridgham"
+    source: "Open Liberty"
+    year: 2024
+    topic: architecture
+    lang: en
+    featured: false
+
+  - title: "Spring for GraphQL in der Praxis: Eine GraphQL-API für die Tierklinik"
+    url: "https://www.heise.de/hintergrund/Spring-for-GraphQL-in-der-Praxis-Eine-GraphQL-API-fuer-die-Tierklinik-7061176.html"
+    author: "Nils Hartmann"
+    source: "Heise"
+    year: 2022
+    topic: architecture
+    lang: de
+    featured: false
+
+  - title: "How we built Spring PetClinic 100% in Java"
+    url: "https://dev.to/marcushellberg/how-we-built-spring-petclinic-100-in-java-56gj"
+    author: "Marcus Hellberg (Vaadin)"
+    source: "DEV.to"
+    year: 2022
+    topic: architecture
+    lang: en
+    featured: false
+
+  - title: "3 Approaches to Migrate SQL Applications to Apache Cassandra"
+    url: "https://thenewstack.io/3-approaches-to-migrate-sql-applications-to-apache-cassandra/"
+    author: "Cédrick Lunven (DataStax)"
+    source: "The New Stack"
+    year: 2021
+    topic: architecture
+    lang: en
+    featured: false
+
+  - title: "Migrating Spring Boot PetClinic REST to Quarkus"
+    url: "https://aytartana.wordpress.com/2020/08/26/migrating-springboot-petclinic-rest-to-quarkus/"
+    author: "Jonathan Vila"
+    source: "WordPress"
+    year: 2020
+    topic: architecture
+    lang: en
+    featured: false
+
+  - title: "Désendettement de Spring Cloud Netflix"
+    url: "https://javaetmoi.com/2019/11/desendettement-de-spring-cloud-netflix/"
+    author: "Antoine Rey"
+    source: "javaetmoi.com"
+    year: 2019
+    topic: architecture
+    lang: fr
+    featured: false
+
+  # =========================================================================
+  # TOOLING, SECURITY & REFERENCE GUIDES
+  # =========================================================================
+  - title: "Spring PetClinic: OpenRewrite Technical Debt Remediation Sample"
+    url: "https://github.com/openrewrite/spring-petclinic-migration"
+    author: "OpenRewrite"
+    source: "GitHub"
+    year: 2024
+    topic: tooling
+    lang: en
+    featured: false
+
+  - title: "Dynamic Application Security Testing Using OWASP ZAP"
+    url: "https://www.opensourceforu.com/2023/04/dynamic-application-security-testing-using-owasp-zap/"
+    author: "Mitesh Soni"
+    source: "Open Source For You"
+    year: 2023
+    topic: tooling
+    lang: en
+    featured: false
+
+  - title: "Generate fake data for Spring PetClinic with Pandas and Faker"
+    url: "https://www.feststelltaste.de/generate-fake-data-for-spring-petclinic-with-pandas-and-faker/"
+    author: "Markus Harrer"
+    source: "feststelltaste.de"
+    year: 2020
+    topic: tooling
+    lang: en
+    featured: false
+
+  - title: "Understanding the Spring Framework version of the PetClinic application (Slides)"
+    url: "https://fr.slideshare.net/AntoineRey/spring-framework-petclinic-sample-application"
+    author: "Michael Isvy, Antoine Rey"
+    source: "SlideShare"
+    year: 2016
+    topic: tooling
+    lang: en
+    featured: false
