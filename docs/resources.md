@@ -30,7 +30,7 @@ edit_label: "+ Submit a Resource"
   </div>
 </section>
 
-<section class="docs-toolbar">
+<section class="docs-toolbar docs-toolbar-sage">
   <div class="container">
     <div class="filter-bar" style="margin-bottom: 0;">
       <div class="filter-pills" role="group" aria-label="Filter resources by topic">
@@ -54,7 +54,7 @@ edit_label: "+ Submit a Resource"
   </div>
 </section>
 
-<section class="section" style="padding: 48px 0 64px;">
+<section class="section docs-section-surface" style="padding: 48px 0 64px;">
   <div class="container">
     {% for topic in site.data.resources.topics %}
       {% assign topic_items = site.data.resources.items | where: "topic", topic.id | sort: "year" | reverse %}

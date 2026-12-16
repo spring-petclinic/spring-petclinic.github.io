@@ -25,7 +25,7 @@ edit_label: "+ Add / Edit a Fork"
   </div>
 </section>
 
-<section class="section" style="padding: 48px 0 64px;">
+<section class="section docs-section-surface" style="padding: 48px 0 64px;">
   <div class="container">
     {% for cat in site.data.forks.categories %}
       {% assign cat_forks = site.data.forks.items | where: "category", cat.id %}

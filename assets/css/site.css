@@ -1327,15 +1327,25 @@ code {
    DOCS PAGES (/docs/, /docs/forks.html, /docs/resources.html)
    ========================================================================= */
 .page-banner {
-  background-color: var(--dark);
-  background-image: radial-gradient(rgba(109, 179, 63, 0.12) 1px, transparent 1px);
-  background-size: 24px 24px;
-  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+  background: #ebf2f1;
+  color: var(--text);
   padding: 44px 0;
-  border-bottom: 1px solid var(--dark-border);
+  border-bottom: 1px solid #d7e4e2;
+}
+
+.page-banner-geo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
 .page-banner-inner {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
@@ -1346,31 +1356,47 @@ code {
 .page-breadcrumb {
   font-family: var(--font-mono);
   font-size: 12px;
-  color: #8ee05a;
+  font-weight: 600;
+  color: var(--green-text);
   margin-bottom: 8px;
 }
 
 .page-breadcrumb a {
-  color: #94a3b8;
+  color: #52606d;
+}
+
+.page-breadcrumb a:hover {
+  color: var(--green-text);
 }
 
 .page-banner h1 {
   font-size: clamp(26px, 3.5vw, 36px);
   font-weight: 800;
-  color: #ffffff;
+  color: #111815;
   margin-bottom: 8px;
 }
 
 .page-banner p {
   font-size: 15px;
-  color: #cbd5e1;
+  color: #475569;
   max-width: 680px;
 }
 
 .docs-toolbar {
-  background: var(--surface);
+  background: #ffffff;
   border-bottom: 1px solid var(--border);
   padding: 16px 0;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+}
+
+.docs-toolbar-sage {
+  background: #eaf4ec;
+  border-top: 1px solid #cfe3d3;
+  border-bottom: 1px solid #cfe3d3;
+}
+
+.docs-section-surface {
+  background: #f5f7fa;
 }
 
 .category-section {
@@ -1384,12 +1410,13 @@ code {
 .category-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding-bottom: 10px;
+  padding: 0 0 12px 14px;
   margin-bottom: 18px;
-  border-bottom: 1px solid var(--border);
+  border-left: 3px solid var(--green);
+  border-bottom: 1px solid #dce3eb;
 }
 
 .category-head h2 {
@@ -1400,8 +1427,12 @@ code {
 .category-count {
   font-family: var(--font-mono);
   font-size: 12px;
-  font-weight: 600;
-  color: var(--muted);
+  font-weight: 700;
+  color: var(--green-text);
+  background: #ffffff;
+  border: 1px solid var(--sage-border);
+  padding: 3px 10px;
+  border-radius: 999px;
 }
 
 .category-desc {
@@ -1412,42 +1443,44 @@ code {
 
 /* Featured Resources */
 .featured-strip {
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-  padding: 28px 0;
+  background: #ffffff;
+  padding: 32px 0 36px;
 }
 
 .featured-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 12px;
+  gap: 16px;
+  margin-top: 14px;
 }
 
 .featured-card {
   background: #ffffff;
-  border: 1px solid var(--border);
+  border: 1px solid #dce3eb;
+  border-top: 3px solid var(--green);
   border-radius: var(--radius);
   padding: 16px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
   color: var(--text);
   text-decoration: none !important;
-  transition: border-color 150ms ease, box-shadow 150ms ease;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+  transition: border-color 150ms ease, box-shadow 150ms ease, transform 140ms ease;
 }
 
 .featured-card:hover {
   border-color: var(--green);
   box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
 }
 
 .featured-card-title {
   font-family: var(--font-display);
   font-size: 14px;
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.38;
   color: var(--text);
 }
 
@@ -1458,14 +1491,17 @@ code {
 .featured-card-meta {
   font-size: 12px;
   color: var(--muted);
+  padding-top: 10px;
+  border-top: 1px solid #f1f5f9;
 }
 
 /* Resource List */
 .resource-list {
-  border: 1px solid var(--border);
+  border: 1px solid #d9e2ec;
   border-radius: var(--radius);
   overflow: hidden;
   background: #ffffff;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
 }
 
 .resource-row {
@@ -1473,8 +1509,8 @@ code {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 14px 18px;
-  border-bottom: 1px solid #f1f5f9;
+  padding: 15px 20px;
+  border-bottom: 1px solid #eef2f6;
   color: var(--text);
   text-decoration: none !important;
   transition: background-color 140ms ease;
@@ -1485,7 +1521,7 @@ code {
 }
 
 .resource-row:hover {
-  background: var(--surface);
+  background: #f3faf0;
 }
 
 .resource-row-title {
@@ -1523,7 +1559,8 @@ code {
 
 .hub-card {
   background: #ffffff;
-  border: 1px solid var(--border);
+  border: 1px solid #dce3eb;
+  border-top: 3px solid var(--green);
   border-radius: var(--radius);
   padding: 24px;
   display: flex;
@@ -1532,13 +1569,14 @@ code {
   gap: 14px;
   color: var(--text);
   text-decoration: none !important;
-  box-shadow: var(--shadow-sm);
-  transition: border-color 160ms ease, box-shadow 160ms ease;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 140ms ease;
 }
 
 .hub-card:hover {
   border-color: var(--green);
   box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
 }
 
 .hub-card h2 {
