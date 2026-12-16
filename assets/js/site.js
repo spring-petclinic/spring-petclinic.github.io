@@ -42,9 +42,14 @@
       }
     };
     var activeTerm = "boot";
+    var termEasterTimer = null;
 
     termTabs.forEach(function (btn) {
       btn.addEventListener("click", function () {
+        if (termEasterTimer) {
+          clearTimeout(termEasterTimer);
+          termEasterTimer = null;
+        }
         activeTerm = btn.getAttribute("data-term-tab");
         termTabs.forEach(function (b) {
           b.classList.toggle("is-active", b === btn);
@@ -52,6 +57,27 @@
         termCode.innerHTML = snippets[activeTerm].html;
       });
     });
+
+    // Easter Egg Trigger 4: Hero Terminal Window Dots -> git checkout 2016
+    var termDotsBtn = document.getElementById("term-easter-btn");
+    if (termDotsBtn) {
+      termDotsBtn.addEventListener("click", function () {
+        if (termEasterTimer) return;
+        termTabs.forEach(function (b) {
+          b.classList.remove("is-active");
+        });
+        termCode.innerHTML =
+          '<span class="prompt">$</span> <span class="cmd">git checkout</span> <span class="arg">2016-vintage</span>\n' +
+          '<span class="comment">Note: switching to \'spring-petclinic.github.io@2016\'.</span>\n' +
+          '<span class="comment">HEAD is now at 0f1df91 Classic Bootstrap 3 + MDL era</span>\n' +
+          '<span class="prompt">#</span> <span class="arg">Launching Time Machine...</span>';
+        showEasterToast("git checkout 2016-vintage: launching Time Machine...");
+        termEasterTimer = setTimeout(function () {
+          termEasterTimer = null;
+          window.location.href = timeMachineUrl;
+        }, 1250);
+      });
+    }
 
     if (copyBtn) {
       copyBtn.addEventListener("click", function () {
@@ -286,5 +312,123 @@
 
     if (resLang) resLang.addEventListener("change", filterResources);
     if (resSearch) resSearch.addEventListener("input", filterResources);
+  }
+
+  // 8. Time Machine Easter Eggs (1: 5 clicks on Paw / 2003, 3: DevTools console, 4: Terminal dots)
+  var currentScript = document.querySelector("script[data-time-machine-url]");
+  var timeMachineUrl = currentScript ? currentScript.getAttribute("data-time-machine-url") : "/time-machine/";
+  var easterToast = document.getElementById("easter-toast");
+  var toastTimer = null;
+
+  function showEasterToast(msg) {
+    if (!easterToast) return;
+    easterToast.textContent = msg;
+    easterToast.classList.add("is-visible");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      easterToast.classList.remove("is-visible");
+    }, 2200);
+  }
+
+  // Trigger 3: DevTools Console Greeting
+  if (typeof console !== "undefined" && console.log) {
+    console.log(
+      "%c Spring PetClinic Community %c 2003 -> 2026 ",
+      "background:#6DB33F;color:#fff;font-weight:700;padding:4px 8px;border-radius:4px 0 0 4px;",
+      "background:#191E1E;color:#80EA6E;font-weight:600;padding:4px 8px;border-radius:0 4px 4px 0;"
+    );
+    console.log(
+      "Curious developer? See how this site evolved since 2016:\n" +
+      "-> " + window.location.origin + timeMachineUrl + "\n" +
+      "(Hint: try clicking the terminal window dots or tapping the paw logo 5 times.)"
+    );
+  }
+
+  // Trigger 1: 5 rapid clicks on the paw logo or the 2003 stat pill
+  var isHomePath = window.location.pathname === "/" || window.location.pathname === "/index.html";
+  var isTimeMachinePath = window.location.pathname.indexOf("time-machine") !== -1;
+
+  function registerRapidClick(el, preventNav) {
+    if (isTimeMachinePath) return;
+    var now = Date.now();
+    var storeKey = "spc_tm_clicks";
+    var clicks = [];
+    try {
+      clicks = JSON.parse(sessionStorage.getItem(storeKey) || "[]");
+    } catch (e) {
+      clicks = [];
+    }
+    clicks = clicks.filter(function (ts) {
+      return now - ts < 2500;
+    });
+    clicks.push(now);
+    try {
+      sessionStorage.setItem(storeKey, JSON.stringify(clicks));
+    } catch (e) {}
+
+    if (clicks.length >= 3 && el) {
+      el.classList.remove("paw-pop");
+      void el.offsetWidth;
+      el.classList.add("paw-pop");
+    }
+
+    if (clicks.length === 3) {
+      showEasterToast("Time Machine: 2 more clicks...");
+    } else if (clicks.length === 4) {
+      showEasterToast("Time Machine: 1 more click...");
+    } else if (clicks.length >= 5) {
+      try {
+        sessionStorage.removeItem(storeKey);
+      } catch (e) {}
+      showEasterToast("Time Machine unlocked!");
+      setTimeout(function () {
+        window.location.href = timeMachineUrl;
+      }, 320);
+    }
+
+    return preventNav;
+  }
+
+  document.querySelectorAll("[data-easter-paw]").forEach(function (pawImg) {
+    pawImg.addEventListener("click", function (e) {
+      if (isTimeMachinePath) return;
+      if (isHomePath) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      registerRapidClick(pawImg, isHomePath);
+    });
+  });
+
+  document.querySelectorAll("[data-easter-2003]").forEach(function (statEl) {
+    statEl.style.cursor = "pointer";
+    statEl.addEventListener("click", function () {
+      registerRapidClick(statEl, false);
+    });
+  });
+
+  // 9. Interactive Before / After Comparison Slider on /time-machine/
+  var compareStage = document.getElementById("compare-stage");
+  var compareRange = document.getElementById("compare-range");
+  var comparePresets = document.querySelectorAll("[data-compare-preset]");
+  if (compareStage && compareRange) {
+    function setSplit(pct) {
+      var clamped = Math.max(0, Math.min(100, Number(pct)));
+      compareStage.style.setProperty("--split", clamped + "%");
+      compareRange.value = String(clamped);
+      comparePresets.forEach(function (btn) {
+        btn.classList.toggle("is-active", Number(btn.getAttribute("data-compare-preset")) === clamped);
+      });
+    }
+
+    compareRange.addEventListener("input", function () {
+      setSplit(compareRange.value);
+    });
+
+    comparePresets.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        setSplit(btn.getAttribute("data-compare-preset"));
+      });
+    });
   }
 })();

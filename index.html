@@ -41,9 +41,9 @@ layout: home
         <div class="terminal-card" aria-label="Quick-start commands">
           <div class="terminal-head">
             <div class="terminal-head-left">
-              <span class="term-dots" aria-hidden="true">
+              <button type="button" id="term-easter-btn" class="term-dots" aria-label="Time Machine terminal shortcut" title="git checkout 2016">
                 <i class="dot-r"></i><i class="dot-y"></i><i class="dot-g"></i>
-              </span>
+              </button>
               <div class="terminal-tabs" role="tablist">
                 <button type="button" class="terminal-tab is-active" data-term-tab="boot">Spring Boot</button>
                 <button type="button" class="terminal-tab" data-term-tab="docker">Docker</button>
@@ -67,7 +67,7 @@ layout: home
             <div class="stat-value">31k+</div>
             <div class="stat-label">GitHub Forks</div>
           </div>
-          <div class="stat-pill">
+          <div class="stat-pill" data-easter-2003>
             <div class="stat-value">2003</div>
             <div class="stat-label">Apache 2.0 Since</div>
           </div>

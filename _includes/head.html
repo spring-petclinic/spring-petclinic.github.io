@@ -5,6 +5,7 @@
   {% assign page_desc = page.description | default: site.description %}
   <title>{% if page.url == "/" %}{{ site.title }}{% else %}{{ page_title }} | {{ site.title }}{% endif %}</title>
   <meta name="description" content="{{ page_desc | escape }}">
+  {% if page.noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
   <link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}">
 
   <meta property="og:type" content="website">

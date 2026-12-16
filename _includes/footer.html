@@ -2,7 +2,7 @@
   <div class="container">
     <div class="footer-top">
       <a class="nav-brand" href="{{ '/' | relative_url }}">
-        <img src="{{ '/images/logo-petclinic.svg' | relative_url }}" alt="Spring PetClinic Community logo" width="30" height="30">
+        <img src="{{ '/images/logo-petclinic.svg' | relative_url }}" alt="Spring PetClinic Community logo" width="30" height="30" data-easter-paw>
         <span>The Spring PetClinic Community</span>
       </a>
       <ul class="footer-links">
@@ -39,4 +39,6 @@
   </div>
 </div>
 
-<script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
+<div id="easter-toast" class="easter-toast" role="status" aria-live="polite"></div>
+
+<script src="{{ '/assets/js/site.js' | relative_url }}" data-time-machine-url="{{ '/time-machine/' | relative_url }}" defer></script>
