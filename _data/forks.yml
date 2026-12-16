@@ -36,7 +36,7 @@ items:
     repo: spring-petclinic/spring-framework-petclinic
     category: core
     status: active
-    featured: true
+    featured: false
     icon: icon-spring-framework.svg
     description: "Pure Spring Framework application (without Boot) showcasing XML and Java configuration, JSP pages, and 3 persistence layers: JDBC, JPA, and Spring Data JPA."
     tags:

@@ -19,24 +19,24 @@
     var snippets = {
       boot: {
         html:
-          '<span class="prompt">$</span> git clone https://github.com/spring-projects/spring-petclinic.git\n' +
-          '<span class="prompt">$</span> cd spring-petclinic\n' +
-          '<span class="prompt">$</span> ./mvnw spring-boot:run\n' +
+          '<span class="prompt">$</span> <span class="cmd">git clone</span> https://github.com/spring-projects/spring-petclinic.git\n' +
+          '<span class="prompt">$</span> <span class="cmd">cd</span> spring-petclinic\n' +
+          '<span class="prompt">$</span> <span class="cmd">./mvnw</span> <span class="arg">spring-boot:run</span>\n' +
           '<span class="comment"># Open http://localhost:8080</span>',
         raw: "git clone https://github.com/spring-projects/spring-petclinic.git && cd spring-petclinic && ./mvnw spring-boot:run"
       },
       docker: {
         html:
-          '<span class="prompt">$</span> docker run -p 8080:8080 springcommunity/spring-petclinic\n' +
+          '<span class="prompt">$</span> <span class="cmd">docker run</span> <span class="arg">-p 8080:8080</span> springcommunity/spring-petclinic\n' +
           '<span class="comment"># Pulls official community image from Docker Hub</span>\n' +
           '<span class="comment"># Open http://localhost:8080</span>',
         raw: "docker run -p 8080:8080 springcommunity/spring-petclinic"
       },
       k8s: {
         html:
-          '<span class="prompt">$</span> git clone https://github.com/spring-petclinic/spring-petclinic-microservices.git\n' +
-          '<span class="prompt">$</span> cd spring-petclinic-microservices\n' +
-          '<span class="prompt">$</span> helm install petclinic ./charts/petclinic\n' +
+          '<span class="prompt">$</span> <span class="cmd">git clone</span> https://github.com/spring-petclinic/spring-petclinic-microservices.git\n' +
+          '<span class="prompt">$</span> <span class="cmd">cd</span> spring-petclinic-microservices\n' +
+          '<span class="prompt">$</span> <span class="cmd">helm install</span> <span class="arg">petclinic ./charts/petclinic</span>\n' +
           '<span class="comment"># Or run locally with: docker compose up</span>',
         raw: "git clone https://github.com/spring-petclinic/spring-petclinic-microservices.git && cd spring-petclinic-microservices && helm install petclinic ./charts/petclinic"
       }
@@ -67,7 +67,7 @@
     }
   }
 
-  // 3. Homepage Stack Category Filter
+  // 3. Homepage Stack Category Filter (default: Highlights 9)
   var homeFilters = document.querySelectorAll("[data-home-cat]");
   var homeCards = document.querySelectorAll("[data-home-stack]");
   var homeCount = document.getElementById("home-stack-count");
@@ -81,15 +81,21 @@
         var visible = 0;
         homeCards.forEach(function (card) {
           var cardCat = card.getAttribute("data-home-stack");
-          var show = cat === "all" || cardCat === cat;
+          var isFeatured = card.getAttribute("data-featured") === "true";
+          var show =
+            cat === "highlights"
+              ? isFeatured
+              : cat === "all" || cardCat === cat;
           card.style.display = show ? "" : "none";
           if (show) visible++;
         });
         if (homeCount) {
           homeCount.textContent =
-            cat === "all"
-              ? visible + " active & community forks"
-              : visible + " implementations in this category";
+            cat === "highlights"
+              ? visible + " highlighted stacks"
+              : cat === "all"
+                ? visible + " active & community forks"
+                : visible + " implementations in this category";
         }
       });
     });

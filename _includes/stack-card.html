@@ -3,7 +3,7 @@
 {% assign issues_url = repo_url | append: "/issues" %}
 {% assign search_blob = f.name | append: " " | append: f.description | append: " " | append: f.tags | join: " " %}
 <article class="stack-card{% if f.status != 'active' %} is-muted{% endif %}"
-  {% if include.context == 'home' %}data-home-stack="{{ f.category }}"{% else %}data-fork-item data-search="{{ search_blob | escape }}"{% endif %}>
+  {% if include.context == 'home' %}data-home-stack="{{ f.category }}" data-featured="{% if f.featured %}true{% else %}false{% endif %}"{% unless f.featured %} style="display:none;"{% endunless %}{% else %}data-fork-item data-search="{{ search_blob | escape }}"{% endif %}>
   <div>
     <div class="stack-card-top">
       <div class="stack-icon-box" title="{{ f.tags | first }}">
