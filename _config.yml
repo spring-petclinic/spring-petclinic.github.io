@@ -13,7 +13,7 @@ github: "https://github.com/spring-petclinic/spring-petclinic.github.io/edit/mas
 
 # Optional cookie-free analytics (Umami Cloud: https://cloud.umami.is)
 # Leave empty to disable all third-party analytics scripts.
-umami_website_id: ""
+umami_website_id: "bdb732d4-3588-4cd3-b0f9-dd070e1fe3bc"
 
 # Build settings
 markdown: kramdown
