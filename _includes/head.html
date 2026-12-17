@@ -1,15 +1,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {% assign page_title = page.title | default: site.title %}
+  {% if page.seo_title %}
+    {% assign full_title = page.seo_title %}
+  {% elsif page.url == "/" %}
+    {% assign full_title = site.title %}
+  {% else %}
+    {% assign full_title = page.title | default: site.title | append: " | " | append: site.title %}
+  {% endif %}
   {% assign page_desc = page.description | default: site.description %}
-  <title>{% if page.url == "/" %}{{ site.title }}{% else %}{{ page_title }} | {{ site.title }}{% endif %}</title>
+  <title>{{ full_title | escape }}</title>
   <meta name="description" content="{{ page_desc | escape }}">
-  {% if page.noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
+  {% if page.noindex %}
+  <meta name="robots" content="noindex, nofollow">
+  {% else %}
   <link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}">
+  {% endif %}
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="{{ page_title | escape }}">
+  <meta property="og:title" content="{{ full_title | escape }}">
   <meta property="og:description" content="{{ page_desc | escape }}">
   <meta property="og:url" content="{{ page.url | replace:'index.html','' | absolute_url }}">
   <meta property="og:image" content="{{ '/images/architecture-spring-cloud.png' | absolute_url }}">

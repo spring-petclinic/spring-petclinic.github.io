@@ -1,6 +1,6 @@
 # Site settings
 title: "The Spring PetClinic Community"
-description: "Open-source sample applications showcasing the breadth of the Spring ecosystem across 25+ stacks."
+description: "Explore 25 open-source Spring PetClinic sample apps across Spring Boot, Kubernetes microservices, Kotlin, Spring AI, Angular, Vue, and Flutter."
 baseurl: ""
 url: "https://spring-petclinic.github.io"
 
@@ -21,7 +21,6 @@ sass:
   style: compressed
 
 plugins:
-  - jekyll-feed
   - jekyll-relative-links
   - jekyll-readme-index
   - jekyll-sitemap

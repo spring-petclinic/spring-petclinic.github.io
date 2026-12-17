@@ -1,5 +1,6 @@
 ---
 title: Resources
+seo_title: "Articles, Benchmarks & Guides | Spring PetClinic Community"
 heading: Community Articles, Benchmarks & Guides
 subtitle: Verified blog posts, talks, JVM case studies, cloud tutorials, and AI walkthroughs built around Spring PetClinic.
 description: Curated community articles, JVM startup and energy benchmarks, Kubernetes tutorials, OpenTelemetry guides, and GenAI tutorials built with Spring PetClinic.

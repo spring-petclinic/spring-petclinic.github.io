@@ -1,5 +1,6 @@
 ---
 title: Documentation
+seo_title: "Documentation & Contribute | The Spring PetClinic Community"
 heading: Spring PetClinic Documentation
 subtitle: Explore all community implementations, browse curated technical articles, or contribute your own PetClinic fork.
 description: "Documentation hub for the Spring PetClinic Community: complete forks catalog, curated technical articles, and contribution guide."

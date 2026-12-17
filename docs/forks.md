@@ -1,8 +1,9 @@
 ---
 title: Forks & Stacks
+seo_title: "All 25 Forks & Tech Stacks | The Spring PetClinic Community"
 heading: Spring PetClinic Forks & Implementations
 subtitle: The canonical app lives in spring-projects/spring-petclinic. All community implementations are centralized in the spring-petclinic GitHub organization.
-description: Complete catalog of all 25 Spring PetClinic community implementations across Java, Kotlin, TypeScript, Spring Cloud, Kubernetes, Spring AI, LangChain4j, Angular, Vue, Flutter, and TamboUI.
+description: "Browse all 25 Spring PetClinic implementations: Java, Kotlin, Spring Cloud, Kubernetes, Spring AI, LangChain4j, GraphQL, Angular, Vue, and Flutter."
 layout: docs
 edit_path: _data/forks.yml
 edit_label: "+ Add / Edit a Fork"
