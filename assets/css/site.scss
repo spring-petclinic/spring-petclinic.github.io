@@ -950,6 +950,10 @@ code {
   transition: transform 180ms ease;
 }
 
+.diagram-img[hidden] {
+  display: none;
+}
+
 .diagram-img:hover {
   transform: scale(1.006);
 }

@@ -16,7 +16,7 @@ edit_label: "+ Submit a Resource"
     <div class="featured-grid">
       {% for item in featured_items %}
         {% assign topic_obj = site.data.resources.topics | where: "id", item.topic | first %}
-        <a class="featured-card" href="{{ item.url }}" target="_blank" rel="noopener noreferrer">
+        <a class="featured-card" href="{{ item.url }}" target="_blank" rel="noopener noreferrer"{% if item.lang != "en" %} hreflang="{{ item.lang }}"{% endif %}>
           <div>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
               <span class="badge badge-canonical">{{ topic_obj.label | split: "," | first }}</span>
@@ -59,7 +59,7 @@ edit_label: "+ Submit a Resource"
   <div class="container">
     {% for topic in site.data.resources.topics %}
       {% assign topic_items = site.data.resources.items | where: "topic", topic.id | sort: "year" | reverse %}
-      <div class="category-section" data-res-section="{{ topic.id }}">
+      <div id="{{ topic.id }}" class="category-section" data-res-section="{{ topic.id }}">
         <div class="category-head">
           <div>
             <h2>{{ topic.label }}</h2>
@@ -71,7 +71,7 @@ edit_label: "+ Submit a Resource"
         <div class="resource-list">
           {% for r in topic_items %}
             {% assign res_search = r.title | append: " " | append: r.author | append: " " | append: r.source | append: " " | append: r.year %}
-            <a class="resource-row" href="{{ r.url }}" target="_blank" rel="noopener noreferrer" data-res-item data-lang="{{ r.lang }}" data-search="{{ res_search | escape }}">
+            <a class="resource-row" href="{{ r.url }}" target="_blank" rel="noopener noreferrer"{% if r.lang != "en" %} hreflang="{{ r.lang }}"{% endif %} data-res-item data-lang="{{ r.lang }}" data-search="{{ res_search | escape }}">
               <div>
                 <div class="resource-row-title">{{ r.title }}</div>
                 <div class="resource-row-sub">{{ r.author }} · <strong>{{ r.source }}</strong></div>

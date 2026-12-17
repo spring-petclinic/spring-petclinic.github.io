@@ -2,13 +2,13 @@
 {% assign repo_url = "https://github.com/" | append: f.repo %}
 {% assign issues_url = repo_url | append: "/issues" %}
 {% assign search_blob = f.name | append: " " | append: f.description | append: " " | append: f.tags | join: " " %}
-<article class="stack-card{% if f.status != 'active' %} is-muted{% endif %}"
+<article{% if include.context == 'docs' %} id="{{ f.name | slugify }}"{% endif %} class="stack-card{% if f.status != 'active' %} is-muted{% endif %}"
   {% if include.context == 'home' %}data-home-stack="{{ f.category }}" data-featured="{% if f.featured %}true{% else %}false{% endif %}"{% unless f.featured %} style="display:none;"{% endunless %}{% else %}data-fork-item data-search="{{ search_blob | escape }}"{% endif %}>
   <div>
     <div class="stack-card-top">
       <div class="stack-icon-box" title="{{ f.tags | first }}">
         {% if f.icon and f.icon != "" %}
-          <img src="{{ '/images/stacks/' | append: f.icon | relative_url }}" alt="{{ f.name }} icon" width="34" height="34" loading="lazy" decoding="async">
+          <img src="{{ '/images/stacks/' | append: f.icon | relative_url }}" alt="" width="34" height="34" loading="lazy" decoding="async">
         {% else %}
           <span class="stack-icon-fallback">{{ f.name | remove: "spring-petclinic-" | slice: 0, 2 | upcase }}</span>
         {% endif %}
@@ -40,7 +40,7 @@
     </div>
     {% if include.show_stars %}
       <a href="{{ repo_url }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub stars for {{ f.name }}">
-        <img class="star-badge-img" src="https://img.shields.io/github/stars/{{ f.repo }}.svg?style=social&label=Star" alt="GitHub stars" width="84" height="20" loading="lazy" decoding="async">
+        <img class="star-badge-img" src="https://img.shields.io/github/stars/{{ f.repo }}.svg?style=social&label=Star" alt="GitHub stars for {{ f.name }}" width="84" height="20" loading="lazy" decoding="async">
       </a>
     {% endif %}
   </div>

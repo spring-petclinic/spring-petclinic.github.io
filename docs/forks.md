@@ -30,7 +30,7 @@ edit_label: "+ Add / Edit a Fork"
   <div class="container">
     {% for cat in site.data.forks.categories %}
       {% assign cat_forks = site.data.forks.items | where: "category", cat.id %}
-      <div class="category-section" data-fork-section="{{ cat.id }}">
+      <div id="{{ cat.id }}" class="category-section" data-fork-section="{{ cat.id }}">
         <div class="category-head">
           <div>
             <h2>{{ cat.label }}</h2>
