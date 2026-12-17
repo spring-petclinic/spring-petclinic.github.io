@@ -44,10 +44,10 @@ layout: home
               <button type="button" id="term-easter-btn" class="term-dots" aria-label="Time Machine terminal shortcut" title="git checkout 2016">
                 <i class="dot-r"></i><i class="dot-y"></i><i class="dot-g"></i>
               </button>
-              <div class="terminal-tabs" role="tablist">
-                <button type="button" class="terminal-tab is-active" data-term-tab="boot">Spring Boot</button>
-                <button type="button" class="terminal-tab" data-term-tab="docker">Docker</button>
-                <button type="button" class="terminal-tab" data-term-tab="k8s">Microservices / K8s</button>
+              <div class="terminal-tabs" role="tablist" aria-label="Quick-start method">
+                <button type="button" class="terminal-tab is-active" role="tab" aria-selected="true" data-term-tab="boot">Spring Boot</button>
+                <button type="button" class="terminal-tab" role="tab" aria-selected="false" data-term-tab="docker">Docker</button>
+                <button type="button" class="terminal-tab" role="tab" aria-selected="false" data-term-tab="k8s">Microservices / K8s</button>
               </div>
             </div>
             <button type="button" id="quickstart-copy" class="copy-btn">Copy</button>
@@ -103,7 +103,7 @@ layout: home
           <span class="diagram-zoom-hint">Thymeleaf / Vue / Angular</span>
         </div>
         <div class="bento-media">
-          <img class="bento-top-img" src="{{ '/images/screenshots/classic-web.png' | relative_url }}" alt="Spring PetClinic classic web interface showing owner details and pets" loading="lazy" data-lightbox data-lb-title="Classic Web UI: Owner & Pets Management" data-lb-desc="Canonical web application managing owners, pets, visits, and veterinarians." data-lb-repo="spring-projects/spring-petclinic">
+          <img class="bento-top-img" src="{{ '/images/screenshots/classic-web-640.webp' | relative_url }}" srcset="{{ '/images/screenshots/classic-web-640.webp' | relative_url }} 640w, {{ '/images/screenshots/classic-web.webp' | relative_url }} 1280w" sizes="(max-width: 980px) calc(100vw - 80px), 540px" width="640" height="496" alt="Spring PetClinic classic web interface showing owner details and pets" loading="lazy" decoding="async" data-lightbox data-lb-src="{{ '/images/screenshots/classic-web.webp' | relative_url }}" data-lb-title="Classic Web UI: Owner & Pets Management" data-lb-desc="Canonical web application managing owners, pets, visits, and veterinarians." data-lb-repo="spring-projects/spring-petclinic">
         </div>
         <div class="bento-caption">
           Canonical web app in <a href="https://github.com/spring-projects/spring-petclinic" target="_blank" rel="noopener noreferrer">spring-petclinic</a> (also ported to Vue 3, Angular, React, and HTMX).
@@ -119,7 +119,7 @@ layout: home
           <span class="bento-meta-tag">Micrometer / Prometheus</span>
         </div>
         <div class="bento-media">
-          <img class="bento-top-img" src="{{ '/images/screenshots/grafana-metrics.png' | relative_url }}" alt="Grafana custom PetClinic metrics dashboard showing latency and business counters" loading="lazy" data-lightbox data-lb-dark="true" data-lb-title="Grafana Custom Metrics Dashboard" data-lb-desc="Real-time HTTP latency, throughput, and PetClinic business counters (owners, pets, visits) scraped by Prometheus." data-lb-repo="spring-petclinic/spring-petclinic-microservices">
+          <img class="bento-top-img" src="{{ '/images/screenshots/grafana-metrics-640.webp' | relative_url }}" srcset="{{ '/images/screenshots/grafana-metrics-640.webp' | relative_url }} 640w, {{ '/images/screenshots/grafana-metrics.webp' | relative_url }} 1400w" sizes="(max-width: 980px) calc(100vw - 80px), 470px" width="640" height="495" alt="Grafana custom PetClinic metrics dashboard showing latency and business counters" loading="lazy" decoding="async" data-lightbox data-lb-src="{{ '/images/screenshots/grafana-metrics.webp' | relative_url }}" data-lb-dark="true" data-lb-title="Grafana Custom Metrics Dashboard" data-lb-desc="Real-time HTTP latency, throughput, and PetClinic business counters (owners, pets, visits) scraped by Prometheus." data-lb-repo="spring-petclinic/spring-petclinic-microservices">
         </div>
         <div class="bento-caption">
           Preconfigured Prometheus and Grafana dashboards in <a href="https://github.com/spring-petclinic/spring-petclinic-microservices" target="_blank" rel="noopener noreferrer">spring-petclinic-microservices</a>.
@@ -137,7 +137,7 @@ layout: home
           <span class="bento-meta-tag">TamboUI</span>
         </div>
         <div class="bento-media">
-          <img class="bento-bot-img" src="{{ '/images/screenshots/terminal-tui.png' | relative_url }}" alt="Spring PetClinic Terminal Edition keyboard-driven TUI" loading="lazy" data-lightbox data-lb-dark="true" data-lb-title="Spring PetClinic Terminal Edition (TamboUI)" data-lb-desc="Full keyboard-driven terminal user interface replacing HTML with a rich console UI." data-lb-repo="spring-petclinic/spring-petclinic-terminal">
+          <img class="bento-bot-img" src="{{ '/images/screenshots/terminal-tui-640.webp' | relative_url }}" srcset="{{ '/images/screenshots/terminal-tui-640.webp' | relative_url }} 640w, {{ '/images/screenshots/terminal-tui.webp' | relative_url }} 1280w" sizes="(max-width: 980px) calc(100vw - 80px), 370px" width="640" height="395" alt="Spring PetClinic Terminal Edition keyboard-driven TUI" loading="lazy" decoding="async" data-lightbox data-lb-src="{{ '/images/screenshots/terminal-tui.webp' | relative_url }}" data-lb-dark="true" data-lb-title="Spring PetClinic Terminal Edition (TamboUI)" data-lb-desc="Full keyboard-driven terminal user interface replacing HTML with a rich console UI." data-lb-repo="spring-petclinic/spring-petclinic-terminal">
         </div>
         <div class="bento-caption">
           Console UI in <a href="https://github.com/spring-petclinic/spring-petclinic-terminal" target="_blank" rel="noopener noreferrer">spring-petclinic-terminal</a>.
@@ -153,7 +153,7 @@ layout: home
           <span class="diagram-zoom-hint">Spring AI / LangChain4j</span>
         </div>
         <div class="bento-media" style="background: #f8fafc; padding: 6px;">
-          <img class="bento-bot-img" src="{{ '/images/screenshots/ai-chat-widget.png' | relative_url }}" alt="Spring AI PetClinic chatbot answering Who has dogs" loading="lazy" data-lightbox data-lb-title="Spring AI Veterinary Assistant" data-lb-desc="Conversational assistant querying live clinic owners, pets, and vets via LLM tool calling and vector store." data-lb-repo="spring-petclinic/spring-petclinic-ai">
+          <img class="bento-bot-img" src="{{ '/images/screenshots/ai-chat-widget-300.webp' | relative_url }}" srcset="{{ '/images/screenshots/ai-chat-widget-300.webp' | relative_url }} 300w, {{ '/images/screenshots/ai-chat-widget.webp' | relative_url }} 483w" sizes="147px" width="300" height="440" alt="Spring AI PetClinic chatbot answering Who has dogs" loading="lazy" decoding="async" data-lightbox data-lb-src="{{ '/images/screenshots/ai-chat-widget.webp' | relative_url }}" data-lb-title="Spring AI Veterinary Assistant" data-lb-desc="Conversational assistant querying live clinic owners, pets, and vets via LLM tool calling and vector store." data-lb-repo="spring-petclinic/spring-petclinic-ai">
         </div>
         <div class="bento-caption">
           RAG &amp; tool calling in <a href="https://github.com/spring-petclinic/spring-petclinic-ai" target="_blank" rel="noopener noreferrer">spring-petclinic-ai</a> and <a href="https://github.com/spring-petclinic/spring-petclinic-langchain4j" target="_blank" rel="noopener noreferrer">langchain4j</a>.
@@ -172,7 +172,7 @@ layout: home
           <div class="phone-frame phone-frame-sm">
             <div class="phone-notch" aria-hidden="true"></div>
             <div class="phone-screen">
-              <img src="{{ '/images/screenshots/flutter-mobile-details.jpg' | relative_url }}" alt="Flutter mobile client showing owner Harold Davis and pet Iggy" loading="lazy" data-lightbox data-lb-title="Cross-Platform Mobile Client (Flutter)" data-lb-desc="Owner details and pet visits running natively on Android and Web via Flutter and spring-petclinic-rest." data-lb-repo="spring-petclinic/spring-petclinic-flutter">
+              <img src="{{ '/images/screenshots/flutter-mobile-details-288.webp' | relative_url }}" srcset="{{ '/images/screenshots/flutter-mobile-details-288.webp' | relative_url }} 288w, {{ '/images/screenshots/flutter-mobile-details.webp' | relative_url }} 461w" sizes="140px" width="288" height="625" alt="Flutter mobile client showing owner Harold Davis and pet Iggy" loading="lazy" decoding="async" data-lightbox data-lb-src="{{ '/images/screenshots/flutter-mobile-details.webp' | relative_url }}" data-lb-title="Cross-Platform Mobile Client (Flutter)" data-lb-desc="Owner details and pet visits running natively on Android and Web via Flutter and spring-petclinic-rest." data-lb-repo="spring-petclinic/spring-petclinic-flutter">
             </div>
           </div>
         </div>
@@ -236,8 +236,8 @@ layout: home
       </div>
 
       <div class="seg-tabs" role="tablist" aria-label="Architecture deployment mode">
-        <button type="button" class="seg-tab is-active" data-arch-mode="cloud">Spring Cloud mode</button>
-        <button type="button" class="seg-tab" data-arch-mode="k8s">Kubernetes-native mode</button>
+        <button type="button" class="seg-tab is-active" role="tab" aria-selected="true" data-arch-mode="cloud">Spring Cloud mode</button>
+        <button type="button" class="seg-tab" role="tab" aria-selected="false" data-arch-mode="k8s">Kubernetes-native mode</button>
       </div>
     </div>
 
@@ -253,9 +253,16 @@ layout: home
         <img
           id="arch-diagram-img"
           class="diagram-img"
-          src="{{ '/images/architecture-spring-cloud.png' | relative_url }}"
+          src="{{ '/images/architecture-spring-cloud-1024.webp' | relative_url }}"
+          srcset="{{ '/images/architecture-spring-cloud-1024.webp' | relative_url }} 1024w, {{ '/images/architecture-spring-cloud.webp' | relative_url }} 1998w"
+          sizes="(max-width: 1120px) calc(100vw - 80px), 1048px"
+          width="1998"
+          height="1125"
+          loading="lazy"
+          decoding="async"
           alt="Spring PetClinic Microservices Spring Cloud architecture diagram"
           data-lightbox
+          data-lb-src="{{ '/images/architecture-spring-cloud.webp' | relative_url }}"
           data-lb-title="Spring Cloud mode: IDE, Docker Compose, and Helm (mode=spring-cloud)"
           data-lb-desc="Spring Cloud Gateway, Eureka Service Discovery, Spring Cloud Config Server, genai-service with Vector Store & LLM, Spring Boot Admin, Zipkin, Prometheus, and Grafana."
           data-lb-repo="spring-petclinic/spring-petclinic-microservices"

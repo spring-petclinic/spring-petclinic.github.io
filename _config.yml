@@ -17,6 +17,8 @@ umami_website_id: "bdb732d4-3588-4cd3-b0f9-dd070e1fe3bc"
 
 # Build settings
 markdown: kramdown
+sass:
+  style: compressed
 
 plugins:
   - jekyll-feed

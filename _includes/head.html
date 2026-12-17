@@ -19,10 +19,21 @@
   <link rel="icon" type="image/svg+xml" href="{{ '/favicon.svg' | relative_url }}">
   <link rel="alternate icon" type="image/png" href="{{ '/favicon.png' | relative_url }}">
 
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  {% if page.layout == "docs" %}
+  <link rel="stylesheet" href="{{ '/assets/css/docs.css' | relative_url }}">
+  {% endif %}
+  {% if page.extra_css %}
+    {% for css_file in page.extra_css %}
+  <link rel="stylesheet" href="{{ css_file | relative_url }}">
+    {% endfor %}
+  {% endif %}
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Open+Sans:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  {% assign gfonts_url = "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Open+Sans:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" %}
+  <link rel="preload" as="style" href="{{ gfonts_url }}" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="{{ gfonts_url }}"></noscript>
 
   {% include analytics.html %}
 </head>

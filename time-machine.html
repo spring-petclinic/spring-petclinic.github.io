@@ -4,6 +4,10 @@ description: "Celebrating 10 years of the Spring PetClinic Community (2016-2026)
 layout: default
 permalink: /time-machine/
 noindex: true
+sitemap: false
+extra_css:
+  - /assets/css/docs.css
+  - /assets/css/time-machine.css
 ---
 
 <section class="page-banner">
@@ -55,9 +59,9 @@ noindex: true
       </div>
 
       <div class="compare-stage" id="compare-stage" style="--split: 50%;">
-        <img class="compare-img compare-img-after" src="{{ '/images/time-machine/new-home-hero.webp' | relative_url }}" alt="Spring PetClinic Community 2026 homepage hero" width="1024" height="640" draggable="false">
+        <img class="compare-img compare-img-after" src="{{ '/images/time-machine/new-home-hero.webp' | relative_url }}" alt="Spring PetClinic Community 2026 homepage hero" width="1024" height="640" decoding="async" draggable="false">
         <div class="compare-before-wrap">
-          <img class="compare-img compare-img-before" src="{{ '/images/time-machine/old-home-hero.webp' | relative_url }}" alt="Spring PetClinic Community 2016 homepage hero" width="1024" height="640" draggable="false">
+          <img class="compare-img compare-img-before" src="{{ '/images/time-machine/old-home-hero.webp' | relative_url }}" alt="Spring PetClinic Community 2016 homepage hero" width="1024" height="640" decoding="async" draggable="false">
         </div>
         <div class="compare-divider" aria-hidden="true">
           <span class="compare-handle">
@@ -95,7 +99,7 @@ noindex: true
           <span class="diagram-zoom-hint">Click image to zoom</span>
         </div>
         <div class="evolution-viewport">
-          <img src="{{ '/images/time-machine/old-home-full.webp' | relative_url }}" alt="Full-page screenshot of the original 2016 Spring PetClinic Community homepage" width="1024" height="2761" loading="lazy" data-lightbox data-lb-title="2016 Legacy Homepage (Full Page)" data-lb-desc="Bootstrap 3 + Material Design Lite + jQuery + asciinema player + Twitter widget.">
+          <img src="{{ '/images/time-machine/old-home-full.webp' | relative_url }}" alt="Full-page screenshot of the original 2016 Spring PetClinic Community homepage" width="1024" height="2761" loading="lazy" decoding="async" data-lightbox data-lb-title="2016 Legacy Homepage (Full Page)" data-lb-desc="Bootstrap 3 + Material Design Lite + jQuery + asciinema player + Twitter widget.">
         </div>
         <p class="evolution-caption">
           Served the community faithfully for a decade with Bootstrap 3, Material Design Lite, an asciinema cast, a flat fork list, and an embedded Twitter timeline.
@@ -111,7 +115,7 @@ noindex: true
           <span class="diagram-zoom-hint">Click image to zoom</span>
         </div>
         <div class="evolution-viewport">
-          <img src="{{ '/images/time-machine/new-home-full.webp' | relative_url }}" alt="Full-page screenshot of the 2026 modernized Spring PetClinic Community homepage" width="1024" height="3770" loading="lazy" data-lightbox data-lb-title="2026 Modernized Homepage (Full Page)" data-lb-desc="Light Bauhaus Hex hero, Quick-Start terminal, 5-screen Bento gallery, 25-stack explorer, architecture diagrams, and Chrono+ history.">
+          <img src="{{ '/images/time-machine/new-home-full.webp' | relative_url }}" alt="Full-page screenshot of the 2026 modernized Spring PetClinic Community homepage" width="1024" height="3770" loading="lazy" decoding="async" data-lightbox data-lb-title="2026 Modernized Homepage (Full Page)" data-lb-desc="Light Bauhaus Hex hero, Quick-Start terminal, 5-screen Bento gallery, 25-stack explorer, architecture diagrams, and Chrono+ history.">
         </div>
         <p class="evolution-caption">
           Pure static Jekyll with zero frontend frameworks, custom community SVG identity, interactive Quick-Start terminal, 5-screen Bento gallery, and 25 categorized stacks.
@@ -170,7 +174,7 @@ noindex: true
         </p>
       </div>
       <div class="tm-archive-actions">
-        <a class="btn btn-outline-dark btn-sm" href="https://web.archive.org/web/*/https://spring-petclinic.github.io/" target="_blank" rel="noopener noreferrer">Wayback Machine →</a>
+        <a class="btn btn-outline-light btn-sm" href="https://web.archive.org/web/*/https://spring-petclinic.github.io/" target="_blank" rel="noopener noreferrer">Wayback Machine →</a>
         <a class="btn btn-primary btn-sm" href="{{ '/' | relative_url }}">Return to 2026</a>
       </div>
     </div>
