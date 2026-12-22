@@ -7,6 +7,7 @@ description: "Documentation hub for the Spring PetClinic Community: complete for
 layout: docs
 permalink: /docs/
 edit_path: docs/README.md
+last_modified_at: 2026-12-22
 ---
 
 <section class="section" style="padding: 48px 0 64px;">

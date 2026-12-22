@@ -7,6 +7,7 @@ description: "Browse all 25 Spring PetClinic implementations: Java, Kotlin, Spri
 layout: docs
 edit_path: _data/forks.yml
 edit_label: "+ Add / Edit a Fork"
+last_modified_at: 2026-12-22
 ---
 
 <section class="docs-toolbar">

@@ -7,6 +7,7 @@ description: Curated community articles, JVM startup and energy benchmarks, Kube
 layout: docs
 edit_path: _data/resources.yml
 edit_label: "+ Submit a Resource"
+last_modified_at: 2026-12-22
 ---
 
 {% assign featured_items = site.data.resources.items | where: "featured", true %}
