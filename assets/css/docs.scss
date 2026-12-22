@@ -30,12 +30,46 @@
   gap: 20px;
 }
 
+.page-breadcrumb-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.page-breadcrumb-row .page-breadcrumb {
+  margin-bottom: 0;
+}
+
 .page-breadcrumb {
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 600;
   color: var(--green-text);
   margin-bottom: 8px;
+}
+
+.page-breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 6px;
+}
+
+.page-breadcrumb li {
+  display: inline-flex;
+  align-items: center;
+}
+
+.page-breadcrumb li + li::before {
+  content: "/";
+  color: #52606d;
+  margin-right: 6px;
+  font-weight: 400;
 }
 
 .page-breadcrumb a {

@@ -11,9 +11,17 @@ layout: default
   </svg>
   <div class="container page-banner-inner">
     <div>
-      <div class="page-breadcrumb">
-        <a href="{{ '/' | relative_url }}">Home</a> / <a href="{{ '/docs/' | relative_url }}">Docs</a>{% if page.title and page.title != "Documentation" %} / {{ page.title }}{% endif %}
-      </div>
+      <nav class="page-breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="{{ '/' | relative_url }}">Home</a></li>
+          {% if page.title and page.title != "Documentation" %}
+          <li><a href="{{ '/docs/' | relative_url }}">Docs</a></li>
+          <li aria-current="page">{{ page.title }}</li>
+          {% else %}
+          <li aria-current="page">Docs</li>
+          {% endif %}
+        </ol>
+      </nav>
       <h1>{{ page.heading | default: page.title }}</h1>
       {% if page.subtitle %}<p>{{ page.subtitle }}</p>{% endif %}
     </div>

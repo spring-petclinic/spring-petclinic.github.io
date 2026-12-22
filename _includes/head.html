@@ -17,16 +17,31 @@
   <link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}">
   {% endif %}
 
+  {% assign og_image = page.image | default: "/images/og-cover.png" %}
+  {% assign og_image_alt = page.image_alt | default: "The Spring PetClinic Community: 25 open-source Spring Boot sample applications" %}
+  <meta property="og:site_name" content="{{ site.title | escape }}">
+  <meta property="og:locale" content="en_US">
   <meta property="og:type" content="website">
   <meta property="og:title" content="{{ full_title | escape }}">
   <meta property="og:description" content="{{ page_desc | escape }}">
   <meta property="og:url" content="{{ page.url | replace:'index.html','' | absolute_url }}">
-  <meta property="og:image" content="{{ '/images/architecture-spring-cloud.png' | absolute_url }}">
+  <meta property="og:image" content="{{ og_image | absolute_url }}">
+  {% unless page.image %}
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  {% endunless %}
+  <meta property="og:image:alt" content="{{ og_image_alt | escape }}">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ full_title | escape }}">
+  <meta name="twitter:description" content="{{ page_desc | escape }}">
+  <meta name="twitter:image" content="{{ og_image | absolute_url }}">
+  <meta name="twitter:image:alt" content="{{ og_image_alt | escape }}">
   <meta name="theme-color" content="#191E1E">
 
   <link rel="icon" type="image/svg+xml" href="{{ '/favicon.svg' | relative_url }}">
-  <link rel="alternate icon" type="image/png" href="{{ '/favicon.png' | relative_url }}">
+  <link rel="icon" type="image/png" sizes="192x192" href="{{ '/favicon.png' | relative_url }}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ '/apple-touch-icon.png' | relative_url }}">
 
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
   {% if page.layout == "docs" %}
@@ -44,5 +59,6 @@
   <link rel="preload" as="style" href="{{ gfonts_url }}" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="{{ gfonts_url }}"></noscript>
 
+  {% include jsonld.html %}
   {% include analytics.html %}
 </head>

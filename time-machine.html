@@ -20,9 +20,14 @@ extra_css:
   </svg>
   <div class="container page-banner-inner">
     <div>
-      <div class="page-breadcrumb">
-        <a href="{{ '/' | relative_url }}">Home</a> / Time Machine
-        <span class="badge badge-canonical" style="margin-left: 8px;">10th Anniversary · 2016-2026</span>
+      <div class="page-breadcrumb-row">
+        <nav class="page-breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="{{ '/' | relative_url }}">Home</a></li>
+            <li aria-current="page">Time Machine</li>
+          </ol>
+        </nav>
+        <span class="badge badge-canonical">10th Anniversary · 2016-2026</span>
       </div>
       <h1>Spring PetClinic Time Machine</h1>
       <p>You found the hidden archive! In 2026, the Spring PetClinic Community celebrates its 10th anniversary with a brand-new look. Compare the original 2016 launch with the 2026 redesign.</p>
