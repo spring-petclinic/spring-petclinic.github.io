@@ -1,249 +1,444 @@
 ---
-title: The Spring Petclinic Community
+title: The Spring PetClinic Community
+seo_title: "The Spring PetClinic Community | Spring Boot Sample Apps"
+description: "Explore 25 open-source Spring PetClinic sample apps across Spring Boot, Kubernetes microservices, Kotlin, Spring AI, Angular, Vue, and Flutter."
 layout: home
+last_modified_at: 2026-12-22
 ---
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>The Spring PetClinic Community</title>
+<!-- =======================================================================
+     HERO: LIGHT BAUHAUS HEX + QUICK-START TERMINAL + KEY METRICS
+     ======================================================================= -->
+<section class="hero">
+  <svg class="hero-geo-bauhaus" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+    <polygon points="1160,-40 1480,-40 1480,290 1310,290 1160,120" fill="#80EA6E" fill-opacity="0.88"/>
+    <polygon points="1310,-40 1480,-40 1480,220 1310,220" fill="#6DB33F"/>
+    <path d="M1010 56 H1206 Q1234 56 1248 80 L1346 250 Q1360 274 1346 298 L1248 468 Q1234 492 1206 492 H1010 Q982 492 968 468 L870 298 Q856 274 870 250 L968 80 Q982 56 1010 56 Z" fill="#ffffff" fill-opacity="0.52" stroke="#6DB33F" stroke-opacity="0.22" stroke-width="1.5"/>
+    <polygon points="-40,340 120,560 -40,560" fill="#6DB33F" fill-opacity="0.85"/>
+    <polygon points="-40,445 190,560 -40,560" fill="#80EA6E" fill-opacity="0.72"/>
+  </svg>
 
-    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i" rel="stylesheet">
-    <link href="css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" type="text/css" href="css/asciinema-player.css" />
-    <link rel="stylesheet" type="text/css" href="css/petclinic.css" />
-    <link rel="icon" type="image/png" href="favicon.png">
-
-    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
-    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-    <!--[if lt IE 9]>
-      <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
-      <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
-    <![endif]-->
-</head>
-
-<body>
-    <div class="navigation">
-        <div class="row">
-            <div class="col-xsm-2">
-                <ul class="left">
-                    <li>
-                        <a class="github-button" href="https://github.com/spring-projects/spring-petclinic" data-icon="octicon-star" data-show-count="true" aria-label="Star Spring PetClinic on GitHub">Star</a>
-                    </li>
-                    <li>
-                        <a class="github-button" href="https://github.com/spring-projects/spring-petclinic/fork" data-icon="octicon-repo-forked" data-show-count="true" aria-label="Fork Spring PetClinic on GitHub">Fork</a>
-                    </li>
-                    <li>
-                        <a class="twitter-share-button" href="https://twitter.com/share" data-text="I just discovered Spring Petclinic, check it out" data-show-count="false">Tweet</a>
-                    </li>
-                </ul>
-            </div>
-
-            <div class="col-xsm-5 col-xsm-offset-5">
-
-                <ul class="right">
-                    <li>
-                        <a href="/docs/">
-                            <img src="images/icon-docs.svg">
-                            <span>Docs</span>
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="https://github.com/spring-petclinic/">
-                            <img src="images/icon-github.svg">
-                            <span>GitHub</span>
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="https://hub.docker.com/u/springcommunity">
-                            <img src="images/icon-docker.svg">
-                            <span>Docker images</span>
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="https://spring-petclinic-889427590364.europe-west9.run.app/">
-                            <img src="images/icon-dog.svg">
-                            <span>Demo</span>
-                        </a>
-                    </li>
-                </ul>
-            </div>
-
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-eyebrow">
+          <span class="hero-dot" aria-hidden="true"></span>
+          Open Source · Apache 2.0 · Since 2003
         </div>
+        <h1>The Spring PetClinic Community</h1>
+        <p class="hero-tagline">
+          One legendary domain. <span class="accent">{{ site.data.forks.items | size }} ways</span> to build with Spring.
+        </p>
+        <p class="hero-lead">
+          Learn, benchmark, and build with open-source sample applications showcasing the breadth of the Spring ecosystem: Spring Boot monoliths, Kubernetes microservices, modern UIs, and GenAI.
+        </p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="{{ '/docs/forks.html' | relative_url }}">Explore All Forks →</a>
+          <a class="btn btn-hero-secondary" href="{{ site.demo_url }}" target="_blank" rel="noopener noreferrer">Try Live Demo</a>
+          <a class="btn btn-hero-secondary" href="{{ site.github_org }}" target="_blank" rel="noopener noreferrer">GitHub Org</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="terminal-card" aria-label="Quick-start commands">
+          <div class="terminal-head">
+            <div class="terminal-head-left">
+              <button type="button" id="term-easter-btn" class="term-dots" aria-label="Time Machine terminal shortcut" title="git checkout 2016">
+                <i class="dot-r"></i><i class="dot-y"></i><i class="dot-g"></i>
+              </button>
+              <div class="terminal-tabs" role="tablist" aria-label="Quick-start method">
+                <button type="button" class="terminal-tab is-active" role="tab" aria-selected="true" data-term-tab="boot">Spring Boot</button>
+                <button type="button" class="terminal-tab" role="tab" aria-selected="false" data-term-tab="docker">Docker</button>
+                <button type="button" class="terminal-tab" role="tab" aria-selected="false" data-term-tab="k8s">Microservices / K8s</button>
+              </div>
+            </div>
+            <button type="button" id="quickstart-copy" class="copy-btn">Copy</button>
+          </div>
+          <pre id="quickstart-code" class="terminal-body"><span class="prompt">$</span> <span class="cmd">git clone</span> https://github.com/spring-projects/spring-petclinic.git
+<span class="prompt">$</span> <span class="cmd">cd</span> spring-petclinic
+<span class="prompt">$</span> <span class="cmd">./mvnw</span> <span class="arg">spring-boot:run</span>
+<span class="comment"># Open http://localhost:8080</span></pre>
+        </div>
+
+        <div class="hero-stats-strip">
+          <div class="stat-pill">
+            <div class="stat-value">{{ site.data.forks.items | size }}</div>
+            <div class="stat-label">Tech Stacks</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-value">31k+</div>
+            <div class="stat-label">GitHub Forks</div>
+          </div>
+          <div class="stat-pill" data-easter-2003>
+            <div class="stat-value">2003</div>
+            <div class="stat-label">Apache 2.0 Since</div>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="wrapper primary">
+  </div>
+</section>
 
-        <div class="row">
-            <div class="col-md-7">
-                <h1 alt="Spring Petclinic Community">
-                    <img class="logo" src="images/logo-spring.png" /> The Spring PetClinic Community
-                </h1>
-                <h2>Open Source sample applications based on the Spring stack</h2>
-            </div>
-            <div class="col-md-5 call_to_action">
-                <div class="k8s-cmds">
-                    <asciinema-player cols="48" rows="3" preload autoplay loop speed="1.5" font-size="18px" src="data/spring-petclinic-cmd.cast"></asciinema-player>
-                </div>
-                <div class="row">
-                    <div class="col-md-6 col-md-offset-6 button">
-                        <button onclick="location.href='https://spring-framework-petclinic-qctjpkmzuq-od.a.run.app/';" class="btn-block btn-lg">Live Demo</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
+<!-- =======================================================================
+     BENTO 5-SCREEN GALLERY (CLASSIC WEB + GRAFANA + TUI + GENAI + MOBILE)
+     ======================================================================= -->
+<section id="gallery" class="section section-bento">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-kicker">See PetClinic in Action</span>
+        <h2 class="section-title">Same Domain, Every Interface</h2>
+        <p class="section-lead">
+          From the classic web UI and Grafana observability dashboards to an AI veterinary assistant, a keyboard-driven terminal console, and a cross-platform mobile client. Click any screen to enlarge.
+        </p>
+      </div>
+      <a class="btn btn-primary btn-sm" href="{{ site.demo_url }}" target="_blank" rel="noopener noreferrer">Open Live Web Demo →</a>
     </div>
 
-    <div class="wrapper details">
-        <h2>What is Spring PetClinic?</h2>
-        <div class="row">
-            <div class="col-md-4">
-                <div>
-                    <a href="https://github.com/spring-projects/spring-petclinic"><img src="images/logo-pivotal.png"></a>
-                </div>
-                <h3>A legendary and official webapp</h3>
-                <p>The Spring PetClinic is a sample application designed to show how the Spring stack can be used to build simple,
-                    but powerful database-oriented applications.</p>
-                <p>The <a href="https://github.com/spring-projects/spring-petclinic">official version of PetClinic</a> demonstrates the use of Spring Boot with Spring MVC and Spring Data JPA.</p>
-            </div>
-            <div class="col-md-4">
-                <div>
-                    <a href="https://github.com/spring-petclinic/"><img src="images/logo-github.png"></a>
-                </div>
-                <h3>A GitHub Organization</h3>
-                <p>There are quite a <a href="/docs/forks.html">lot of forks</a> in a special  GitHub organization named <a href="https://github.com/spring-petclinic">spring-petclinic</a> with different:
-                <ul>
-                    <li>Language: Java, TypeScript, Kotlin</li>
-                    <li>Frontend: Angular, React, JSP, Thymeleaf, Mustache, Vaadin</li>
-                    <li>Persistence: Spring Data, Hibernate, JDBC</li>
-                    <li>Architecture: monolith vs microservices</li>
-                    <li>API: GraphQL, Spring MVC, OpenAPI</li>
-                    <li>AI: Spring AI, LangChain4j</li>
-                 </ul>
-
-                </p>
-            </div>
-            <div class="col-md-4">
-                <div>
-                    <img src="images/logo-apache.png" />
-                </div>
-                <h3>Apache 2.0 license</h3>
-                <p>All PetClinic versions are Open Source software released under the Apache 2.0 license.
-                    PetClinic has an active developer community passionate about Spring technologies.
-                </p>
-            </div>
+    <div class="bento-top">
+      <div class="bento-tile">
+        <div class="bento-tile-head">
+          <span class="bento-tile-label">
+            <span class="badge badge-canonical">Classic Web UI</span>
+            Owner &amp; Pets Management
+          </span>
+          <span class="diagram-zoom-hint">Thymeleaf / Vue / Angular</span>
         </div>
-
-    </div>
-    <div class="kube">
-        <div class="row row-eq-height">
-            <div class="left col-lg-6">
-                <h2>A Brief History</h2>
-                <p>The Spring PetClinic was created in 2003 by Kren Krebs and Juergen Hoeller who are developing the
-                    first version of the Spring Framework (released in march 2004).
-                    This sample application was a kind of tutorial, a demonstration of what it was possible to conceive.
-                    It was distributed with the Spring Framework until the 2.5 version (2007).<p>
-                <p>At this time, the Spring ecosystem was growing: Spring Batch, Spring Web Services, Spring Security… The PetClinic development was in stand-by.</p>
-                <p> The Spring community likes demo application. It was missing. So in 2013, Keith Donald, Michael Isvy and Costin Leau
-                    has decided to migrate the source code of PetClinic to GitHub and Spring Framework 3. PetClinic relives.</p>
-                <p>In 2016, PetClinic switched to Spring Boot. Dave Syer and Stéphane Nicoll took the leadership.
-                    In parallel, Antoine Rey centralized all forks of Spring PetClinic into a GitHub Organization. 
-                    Nowadays, <a href="/docs/forks.html">18 forks</a> are maintained  by the Spring PetClinic community.
-                    If  you have a special interest in a different technology stack that could be used to implement
-                    the PetClinic or if you want to contribute to an existing PetClinic version, then please <a href="https://github.com/spring-petclinic/">join the community there</a>.
-                </p>
-                <button onclick="location.href='/docs';" class="btn btn-clear">READ MORE</button>
-            </div>
-            <div class="right col-lg-6">
-                <p>
-                <img class="center" src="images/petclinic-stacks.png">
-                </p>
-                <p class="center">
-                <img class="img-responsive" src="images/petclinic-microservices-architecture.png" /><br/>
-                Architecture of the distributed version of Spring Petclinic
-                </p>
-            </div>
+        <div class="bento-media">
+          <img class="bento-top-img" src="{{ '/images/screenshots/classic-web-640.webp' | relative_url }}" srcset="{{ '/images/screenshots/classic-web-640.webp' | relative_url }} 640w, {{ '/images/screenshots/classic-web.webp' | relative_url }} 1280w" sizes="(max-width: 980px) calc(100vw - 80px), 540px" width="640" height="496" alt="Spring PetClinic classic web interface showing owner details and pets" loading="lazy" decoding="async" data-lightbox data-lb-src="{{ '/images/screenshots/classic-web.webp' | relative_url }}" data-lb-title="Classic Web UI: Owner & Pets Management" data-lb-desc="Canonical web application managing owners, pets, visits, and veterinarians." data-lb-repo="spring-projects/spring-petclinic">
         </div>
+        <div class="bento-caption">
+          Canonical web app in <a href="https://github.com/spring-projects/spring-petclinic" target="_blank" rel="noopener noreferrer">spring-petclinic</a> (also ported to Vue 3, Angular, React, and HTMX).
+        </div>
+      </div>
+
+      <div class="bento-tile bento-tile-dark">
+        <div class="bento-tile-head">
+          <span class="bento-tile-label">
+            <span class="badge badge-dark-accent">Observability</span>
+            Grafana Business Metrics
+          </span>
+          <span class="bento-meta-tag">Micrometer / Prometheus</span>
+        </div>
+        <div class="bento-media">
+          <img class="bento-top-img" src="{{ '/images/screenshots/grafana-metrics-640.webp' | relative_url }}" srcset="{{ '/images/screenshots/grafana-metrics-640.webp' | relative_url }} 640w, {{ '/images/screenshots/grafana-metrics.webp' | relative_url }} 1400w" sizes="(max-width: 980px) calc(100vw - 80px), 470px" width="640" height="495" alt="Grafana custom PetClinic metrics dashboard showing latency and business counters" loading="lazy" decoding="async" data-lightbox data-lb-src="{{ '/images/screenshots/grafana-metrics.webp' | relative_url }}" data-lb-dark="true" data-lb-title="Grafana Custom Metrics Dashboard" data-lb-desc="Real-time HTTP latency, throughput, and PetClinic business counters (owners, pets, visits) scraped by Prometheus." data-lb-repo="spring-petclinic/spring-petclinic-microservices">
+        </div>
+        <div class="bento-caption">
+          Preconfigured Prometheus and Grafana dashboards in <a href="https://github.com/spring-petclinic/spring-petclinic-microservices" target="_blank" rel="noopener noreferrer">spring-petclinic-microservices</a>.
+        </div>
+      </div>
     </div>
 
-    <div class="wrapper screenshot">
-        <h2>Spring PetClinic Screenshot</h2>
-        <div class="row">
-            <div class="col-md-12">
-                 <img class="center img-responsive" src="images/screenshot-spring-petclinic-kotlin.png">
-                <p>Owners list page screenshot of the Kotlin version of Spring PetClinic.
-                </p>
-            </div>
+    <div class="bento-bottom">
+      <div class="bento-tile bento-tile-dark">
+        <div class="bento-tile-head">
+          <span class="bento-tile-label">
+            <span class="badge badge-dark-accent">Keyboard TUI</span>
+            Terminal Edition
+          </span>
+          <span class="bento-meta-tag">TamboUI</span>
         </div>
+        <div class="bento-media">
+          <img class="bento-bot-img" src="{{ '/images/screenshots/terminal-tui-640.webp' | relative_url }}" srcset="{{ '/images/screenshots/terminal-tui-640.webp' | relative_url }} 640w, {{ '/images/screenshots/terminal-tui.webp' | relative_url }} 1280w" sizes="(max-width: 980px) calc(100vw - 80px), 370px" width="640" height="395" alt="Spring PetClinic Terminal Edition keyboard-driven TUI" loading="lazy" decoding="async" data-lightbox data-lb-src="{{ '/images/screenshots/terminal-tui.webp' | relative_url }}" data-lb-dark="true" data-lb-title="Spring PetClinic Terminal Edition (TamboUI)" data-lb-desc="Full keyboard-driven terminal user interface replacing HTML with a rich console UI." data-lb-repo="spring-petclinic/spring-petclinic-terminal">
+        </div>
+        <div class="bento-caption">
+          Console UI in <a href="https://github.com/spring-petclinic/spring-petclinic-terminal" target="_blank" rel="noopener noreferrer">spring-petclinic-terminal</a>.
+        </div>
+      </div>
+
+      <div class="bento-tile">
+        <div class="bento-tile-head">
+          <span class="bento-tile-label">
+            <span class="badge badge-canonical">Generative AI</span>
+            Veterinary Assistant
+          </span>
+          <span class="diagram-zoom-hint">Spring AI / LangChain4j</span>
+        </div>
+        <div class="bento-media" style="background: #f8fafc; padding: 6px;">
+          <img class="bento-bot-img" src="{{ '/images/screenshots/ai-chat-widget-300.webp' | relative_url }}" srcset="{{ '/images/screenshots/ai-chat-widget-300.webp' | relative_url }} 300w, {{ '/images/screenshots/ai-chat-widget.webp' | relative_url }} 483w" sizes="147px" width="300" height="440" alt="Spring AI PetClinic chatbot answering Who has dogs" loading="lazy" decoding="async" data-lightbox data-lb-src="{{ '/images/screenshots/ai-chat-widget.webp' | relative_url }}" data-lb-title="Spring AI Veterinary Assistant" data-lb-desc="Conversational assistant querying live clinic owners, pets, and vets via LLM tool calling and vector store." data-lb-repo="spring-petclinic/spring-petclinic-ai">
+        </div>
+        <div class="bento-caption">
+          RAG &amp; tool calling in <a href="https://github.com/spring-petclinic/spring-petclinic-ai" target="_blank" rel="noopener noreferrer">spring-petclinic-ai</a> and <a href="https://github.com/spring-petclinic/spring-petclinic-langchain4j" target="_blank" rel="noopener noreferrer">langchain4j</a>.
+        </div>
+      </div>
+
+      <div class="bento-tile">
+        <div class="bento-tile-head">
+          <span class="bento-tile-label">
+            <span class="badge badge-canonical">Mobile</span>
+            Flutter Client
+          </span>
+          <span class="diagram-zoom-hint">Android &amp; Web</span>
+        </div>
+        <div class="bento-phone-wrap">
+          <div class="phone-frame phone-frame-sm">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <div class="phone-screen">
+              <img src="{{ '/images/screenshots/flutter-mobile-details-288.webp' | relative_url }}" srcset="{{ '/images/screenshots/flutter-mobile-details-288.webp' | relative_url }} 288w, {{ '/images/screenshots/flutter-mobile-details.webp' | relative_url }} 461w" sizes="140px" width="288" height="625" alt="Flutter mobile client showing owner Harold Davis and pet Iggy" loading="lazy" decoding="async" data-lightbox data-lb-src="{{ '/images/screenshots/flutter-mobile-details.webp' | relative_url }}" data-lb-title="Cross-Platform Mobile Client (Flutter)" data-lb-desc="Owner details and pet visits running natively on Android and Web via Flutter and spring-petclinic-rest." data-lb-repo="spring-petclinic/spring-petclinic-flutter">
+            </div>
+          </div>
+        </div>
+        <div class="bento-caption">
+          <a href="https://github.com/spring-petclinic/spring-petclinic-flutter" target="_blank" rel="noopener noreferrer">spring-petclinic-flutter</a> on <code>petclinic-rest</code>.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =======================================================================
+     STACK EXPLORER (DEFAULT: HIGHLIGHTS 9, EXCLUDING LEGACY)
+     ======================================================================= -->
+{% assign home_forks = site.data.forks.items | where_exp: "item", "item.status != 'legacy'" %}
+{% assign highlight_forks = home_forks | where: "featured", true %}
+<section id="stacks" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-kicker">GitHub Organization · spring-petclinic</span>
+        <h2 class="section-title">Explore the Ecosystem by Stack</h2>
+        <p class="section-lead">
+          Compare how the same Java reference application for a veterinary clinic (owners, pets, visits, and vets) is implemented across languages, persistence engines, architectures, frontends, and AI frameworks.
+        </p>
+      </div>
+      <a class="btn btn-outline-light btn-sm" href="{{ '/docs/forks.html' | relative_url }}">Full Catalog ({{ site.data.forks.items | size }}) &amp; Stars →</a>
     </div>
 
-
-      <div class="wrapper contribute">
-        <div class="row">
-            <div class="col-md-8 col-md-offset-2">
-                <h2>CONTRIBUTE</h2>
-                <p>If you have a special interest in a different technology stack that could  be used to implement the Pet Clinic then please join the community 
-                   by contributing on our GitHub or Web site.</p>
-            </div>
-        </div>
-        <div class="row">
-            <ul class="right">
-                <li>
-                    <a href="/docs/">
-                        <img src="images/icon-docs.svg">
-                        <span>Docs</span>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="https://github.com/spring-petclinic">
-                        <img src="images/icon-github.svg">
-                        <span>GitHub</span>
-                    </a>
-                </li>
-            </ul>
-
-        </div>
-
+    <div class="filter-bar">
+      <div class="filter-pills" role="group" aria-label="Filter stacks by category">
+        <button type="button" class="pill-btn is-active" data-home-cat="highlights">Highlights ({{ highlight_forks | size }})</button>
+        <button type="button" class="pill-btn" data-home-cat="all">All ({{ home_forks | size }})</button>
+        {% for cat in site.data.forks.categories %}
+          <button type="button" class="pill-btn" data-home-cat="{{ cat.id }}">{{ cat.label }}</button>
+        {% endfor %}
+      </div>
+      <span id="home-stack-count" class="category-count">{{ highlight_forks | size }} highlighted stacks</span>
     </div>
-    <footer class="footer clearfix">
 
-        <div class="row">
-            <div class="col-md-12">
-                <a href="/"><img class="logo" src="/images/logo-spring.png" alt="Spring Logo"></a>
-            </div>
+    <div class="stack-grid">
+      {% for fork in home_forks %}
+        {% include stack-card.html fork=fork context="home" show_stars=false %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- =======================================================================
+     DISTRIBUTED & CLOUD-NATIVE ARCHITECTURE (SOFT SAGE BAND)
+     ======================================================================= -->
+<section id="architecture" class="section section-sage">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-kicker">Distributed Architecture · spring-petclinic-microservices</span>
+        <h2 class="section-title">Two Deployment Topologies, One Codebase</h2>
+        <p class="section-lead">
+          Run locally with Eureka and Spring Cloud Config, or deploy natively on Kubernetes with Helm, ConfigMaps, DNS discovery, GenAI, and full observability.
+        </p>
+      </div>
+
+      <div class="seg-tabs" role="tablist" aria-label="Architecture deployment mode">
+        <button type="button" class="seg-tab is-active" role="tab" aria-selected="true" data-arch-mode="cloud">Spring Cloud mode</button>
+        <button type="button" class="seg-tab" role="tab" aria-selected="false" data-arch-mode="k8s">Kubernetes-native mode</button>
+      </div>
+    </div>
+
+    <div class="diagram-frame">
+      <div class="diagram-bar">
+        <div class="diagram-bar-title">
+          <span class="hero-dot" aria-hidden="true"></span>
+          <span id="arch-diagram-title">Spring Cloud mode: IDE, Docker Compose, and Helm (mode=spring-cloud)</span>
+        </div>
+        <span class="diagram-zoom-hint">Click diagram to zoom</span>
+      </div>
+      <div class="diagram-img-wrap">
+        <img
+          id="arch-diagram-cloud"
+          data-arch-img="cloud"
+          class="diagram-img"
+          src="{{ '/images/architecture-spring-cloud-1024.webp' | relative_url }}"
+          srcset="{{ '/images/architecture-spring-cloud-1024.webp' | relative_url }} 1024w, {{ '/images/architecture-spring-cloud.webp' | relative_url }} 1998w"
+          sizes="(max-width: 1120px) calc(100vw - 80px), 1048px"
+          width="1998"
+          height="1125"
+          loading="lazy"
+          decoding="async"
+          alt="Spring PetClinic Microservices Spring Cloud architecture diagram"
+          data-lightbox
+          data-lb-src="{{ '/images/architecture-spring-cloud.webp' | relative_url }}"
+          data-lb-title="Spring Cloud mode: IDE, Docker Compose, and Helm (mode=spring-cloud)"
+          data-lb-desc="Spring Cloud Gateway, Eureka Service Discovery, Spring Cloud Config Server, genai-service with Vector Store & LLM, Spring Boot Admin, Zipkin, Prometheus, and Grafana."
+          data-lb-repo="spring-petclinic/spring-petclinic-microservices"
+        >
+        <img
+          id="arch-diagram-k8s"
+          data-arch-img="k8s"
+          class="diagram-img"
+          hidden
+          src="{{ '/images/architecture-kubernetes-native-1024.webp' | relative_url }}"
+          srcset="{{ '/images/architecture-kubernetes-native-1024.webp' | relative_url }} 1024w, {{ '/images/architecture-kubernetes-native.webp' | relative_url }} 1998w"
+          sizes="(max-width: 1120px) calc(100vw - 80px), 1048px"
+          width="1998"
+          height="1125"
+          loading="lazy"
+          decoding="async"
+          alt="Spring PetClinic Microservices Kubernetes-native architecture diagram"
+          data-lightbox
+          data-lb-src="{{ '/images/architecture-kubernetes-native.webp' | relative_url }}"
+          data-lb-title="Kubernetes-native mode: Helm chart default (mode=kubernetes-native)"
+          data-lb-desc="Kubernetes Ingress, Services + DNS (SimpleDiscoveryClient), mounted ConfigMaps generated by Helm, genai-service with Vector Store & LLM, and full observability."
+          data-lb-repo="spring-petclinic/spring-petclinic-microservices"
+        >
+      </div>
+    </div>
+
+    <div class="arch-highlights">
+      <div class="highlight-card">
+        <div class="highlight-num">01 · GENAI MICROSERVICE</div>
+        <h3>Dedicated <code>genai-service</code></h3>
+        <p>Integrates Spring AI, Vector Store embeddings, and LLM function calling across <code>customers-service</code> and <code>vets-service</code>.</p>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-num">02 · BUILT-IN OBSERVABILITY</div>
+        <h3>Metrics, Traces &amp; Admin UI</h3>
+        <p>Out-of-the-box Zipkin distributed tracing, Prometheus metrics scraping, Grafana dashboards, and Spring Boot Admin monitoring.</p>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-num">03 · KUBERNETES-NATIVE HELM</div>
+        <h3>Drop Eureka in Production</h3>
+        <p>Switch from Eureka and Config Server to Kubernetes Services, DNS discovery, and mounted ConfigMaps via a single Helm value.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =======================================================================
+     A BRIEF HISTORY (CHRONO+: 2-COL STICKY EDITORIAL + JAVA/SPRING EVOLUTION)
+     ======================================================================= -->
+<section id="history" class="section">
+  <div class="container">
+    <div class="timeline-layout">
+      <div class="timeline-intro">
+        <div class="section-header" style="margin-bottom: 0;">
+          <div>
+            <span class="section-kicker">Over Two Decades of Spring</span>
+            <h2 class="section-title">A Brief History (2003 to 2026)</h2>
+            <p class="section-lead">
+              From an early Spring Framework 1.0 tutorial to a polyglot reference benchmark for the Java, Cloud Native, and GenAI ecosystem.
+            </p>
+          </div>
+          <a class="btn btn-outline-light btn-sm" href="{{ '/docs/resources.html' | relative_url }}">Browse {{ site.data.resources.items | size }} Articles &amp; Benchmarks →</a>
         </div>
 
-    </footer>
+        <div class="timeline-summary-box">
+          <div class="timeline-evo-title">Through Every Java &amp; Spring Era</div>
+          <dl class="timeline-facts">
+            <div>
+              <dt>Java Journey</dt>
+              <dd>J2SE 1.4 → Java 8 → Java 17 → Java 21+ <span class="fact-note">(Virtual Threads, Records &amp; AOT)</span></dd>
+            </div>
+            <div>
+              <dt>Build &amp; Runtime</dt>
+              <dd>Ant + XML + WAR → Executable JAR → Containers &amp; GraalVM Native</dd>
+            </div>
+            <div>
+              <dt>Data &amp; UI Shift</dt>
+              <dd>JDBC / Hibernate + JSP → Spring Data JPA + Thymeleaf → Polyglot SPAs, TUI &amp; GenAI</dd>
+            </div>
+            <div>
+              <dt>JVM Benchmark Standard</dt>
+              <dd>Adopted by OpenJDK Project Leyden, GraalVM, and CRaC teams to measure real-world startup and footprint.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
 
+      <div class="timeline-track">
+        <div class="timeline-item">
+          <div class="timeline-node-row">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <span class="timeline-date">2003 - 2007</span>
+          </div>
+          <div class="timeline-body">
+            <h3>Origins</h3>
+            <p>Created by Ken Krebs and Juergen Hoeller alongside Spring Framework 1.0 (released March 2004) on J2SE 1.4 with XML configuration and JSP. Distributed with the Spring Framework up to version 2.5.</p>
+          </div>
+        </div>
 
-    <script async src="//platform.twitter.com/widgets.js" charset="utf-8"></script>
+        <div class="timeline-item">
+          <div class="timeline-node-row">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <span class="timeline-date">2013</span>
+          </div>
+          <div class="timeline-body">
+            <h3>GitHub Revival</h3>
+            <p>Keith Donald, Michael Isvy, and Costin Leau migrate the PetClinic source code to GitHub and modernize it for Spring Framework 3, annotations, Maven, and Spring Data JPA.</p>
+          </div>
+        </div>
 
-    <!-- Place this tag in your head or just before your close body tag. -->
-    <script async defer src="https://buttons.github.io/buttons.js"></script>
+        <div class="timeline-item">
+          <div class="timeline-node-row">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <span class="timeline-date">June 2016</span>
+          </div>
+          <div class="timeline-body">
+            <h3>Spring Boot Migration</h3>
+            <p>Building on an early Spring Boot prototype by Phil Webb, Antoine Rey migrates PetClinic from Spring Framework to Spring Boot on Java 8 (<a href="https://github.com/spring-projects/spring-petclinic/issues/164" target="_blank" rel="noopener noreferrer">issue #164</a>), introducing the official Spring Boot branch.</p>
+          </div>
+        </div>
 
-    <!-- jQuery (necessary for Bootstrap's JavaScript plugins) -->
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
-    <!-- Include all compiled plugins (below), or include individual files as needed -->
-    <script src="js/bootstrap.min.js"></script>
-    <script src="js/asciinema-player.js"></script>
+        <div class="timeline-item">
+          <div class="timeline-node-row">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <span class="timeline-date">Nov 2016</span>
+          </div>
+          <div class="timeline-body">
+            <h3>Canonical &amp; Community Split</h3>
+            <p>Antoine Rey creates the <a href="{{ site.github_org }}" target="_blank" rel="noopener noreferrer">spring-petclinic</a> GitHub organization (Nov 9) for all community forks, while Dave Syer and Stéphane Nicoll take over development of the canonical Spring Boot and Thymeleaf app.</p>
+          </div>
+        </div>
 
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-127875724-1"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
+        <div class="timeline-item">
+          <div class="timeline-node-row">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <span class="timeline-date">2018 - 2023</span>
+          </div>
+          <div class="timeline-body">
+            <h3>Cloud, Java 17 &amp; Polyglot Era</h3>
+            <p>Spring Cloud microservices, Kubernetes, Kotlin, Angular, React, GraphQL, Spring WebFlux, the Spring Boot 3 / Jakarta EE / Java 17 jump, and widespread adoption for GraalVM and OpenJDK Project Leyden benchmarks.</p>
+          </div>
+        </div>
 
-        gtag('config', '{{site.google_analytics}}');
-    </script>
+        <div class="timeline-item is-current">
+          <div class="timeline-node-row">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <span class="timeline-date">2024 - 2026</span>
+          </div>
+          <div class="timeline-body">
+            <h3>GenAI &amp; Modern Stacks</h3>
+            <p>Spring AI, LangChain4j, Spring Modulith, jOOQ, Vue 3, Flutter, TamboUI terminal UI, Virtual Threads, and upgrades across the Spring Boot 4 and Spring Framework 7 wave.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-</body>
-
-</html>
+<!-- =======================================================================
+     CONTRIBUTE BAND (FRESH FOREST GREEN GRADIENT)
+     ======================================================================= -->
+<section class="contribute-band">
+  <div class="container contribute-inner">
+    <div class="contribute-copy">
+      <h2>Bring your stack to the PetClinic community</h2>
+      <p>
+        Interested in a technology stack that is not listed yet, want to help refresh a fork, or wrote an article based on PetClinic? Join us on GitHub.
+      </p>
+    </div>
+    <div class="hero-ctas">
+      <a class="btn btn-white" href="{{ site.discussions_url }}" target="_blank" rel="noopener noreferrer">Join Discussions →</a>
+      <a class="btn btn-outline-dark" href="{{ site.github_org }}" target="_blank" rel="noopener noreferrer">Browse GitHub Org</a>
+      <a class="btn btn-outline-dark" href="{{ '/docs/' | relative_url }}">Contribution Guide</a>
+    </div>
+  </div>
+</section>

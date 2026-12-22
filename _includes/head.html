@@ -1,28 +1,64 @@
 <head>
-
   <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <title>{% if page.title %}{{ page.title | escape }}{% else %}{{ site.title | escape }}{% endif %}</title>
-
+  {% if page.seo_title %}
+    {% assign full_title = page.seo_title %}
+  {% elsif page.url == "/" %}
+    {% assign full_title = site.title %}
+  {% else %}
+    {% assign full_title = page.title | default: site.title | append: " | " | append: site.title %}
+  {% endif %}
+  {% assign page_desc = page.description | default: site.description %}
+  <title>{{ full_title | escape }}</title>
+  <meta name="description" content="{{ page_desc | escape }}">
+  {% if page.noindex %}
+  <meta name="robots" content="noindex, nofollow">
+  {% else %}
   <link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}">
-  <link rel="icon" type="image/png" href="/favicon.png">
+  {% endif %}
 
-  <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
-    integrity="sha256-k2WSCIexGzOj3Euiig+TlR8gA0EmPjuc79OEeY5L45g="
-    crossorigin="anonymous">
-  </script>
+  {% assign og_image = page.image | default: "/images/og-cover.png" %}
+  {% assign og_image_alt = page.image_alt | default: "The Spring PetClinic Community: 25 open-source Spring Boot sample applications" %}
+  <meta property="og:site_name" content="{{ site.title | escape }}">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ full_title | escape }}">
+  <meta property="og:description" content="{{ page_desc | escape }}">
+  <meta property="og:url" content="{{ page.url | replace:'index.html','' | absolute_url }}">
+  <meta property="og:image" content="{{ og_image | absolute_url }}">
+  {% unless page.image %}
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  {% endunless %}
+  <meta property="og:image:alt" content="{{ og_image_alt | escape }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ full_title | escape }}">
+  <meta name="twitter:description" content="{{ page_desc | escape }}">
+  <meta name="twitter:image" content="{{ og_image | absolute_url }}">
+  <meta name="twitter:image:alt" content="{{ og_image_alt | escape }}">
+  <meta name="theme-color" content="#191E1E">
 
-  <!-- mdl (minus sass styles included in docs.css) -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
-  <script defer src="https://code.getmdl.io/1.1.1/material.min.js"></script>
-  <link rel="stylesheet" href="https://cdn.rawgit.com/CreativeIT/getmdl-select/1.1.0/getmdl-select.min.css">
-  <script defer src="https://cdn.rawgit.com/CreativeIT/getmdl-select/1.1.0/getmdl-select.min.js"></script>
+  <link rel="icon" type="image/svg+xml" href="{{ '/favicon.svg' | relative_url }}">
+  <link rel="icon" type="image/png" sizes="192x192" href="{{ '/favicon.png' | relative_url }}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ '/apple-touch-icon.png' | relative_url }}">
 
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i">
-  <link rel="stylesheet" href="{{ "/assets/docs.css" | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  {% if page.layout == "docs" %}
+  <link rel="stylesheet" href="{{ '/assets/css/docs.css' | relative_url }}">
+  {% endif %}
+  {% if page.extra_css %}
+    {% for css_file in page.extra_css %}
+  <link rel="stylesheet" href="{{ css_file | relative_url }}">
+    {% endfor %}
+  {% endif %}
 
-  {% include google-analytics.html %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  {% assign gfonts_url = "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Open+Sans:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" %}
+  <link rel="preload" as="style" href="{{ gfonts_url }}" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="{{ gfonts_url }}"></noscript>
 
+  {% include jsonld.html %}
+  {% include analytics.html %}
 </head>

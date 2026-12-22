@@ -1,16 +1,27 @@
 # Site settings
-title: Spring Petclinic community
-baseurl: "" # the subpath of your site, e.g. /blog
-url: "" # the base hostname & protocol for your site, e.g. http://example.com
-google_analytics: UA-127875724-1
+title: "The Spring PetClinic Community"
+description: "Explore 25 open-source Spring PetClinic sample apps across Spring Boot, Kubernetes microservices, Kotlin, Spring AI, Angular, Vue, and Flutter."
+baseurl: ""
+url: "https://spring-petclinic.github.io"
+
+# Community links (single source of truth)
+demo_url: "https://spring-petclinic-889427590364.europe-west9.run.app/"
+github_org: "https://github.com/spring-petclinic"
+discussions_url: "https://github.com/orgs/spring-petclinic/discussions"
+dockerhub_url: "https://hub.docker.com/u/springcommunity"
+github: "https://github.com/spring-petclinic/spring-petclinic.github.io/edit/master/docs/"
+
+# Optional cookie-free analytics (Umami Cloud: https://cloud.umami.is)
+# Leave empty to disable all third-party analytics scripts.
+umami_website_id: "bdb732d4-3588-4cd3-b0f9-dd070e1fe3bc"
 
 # Build settings
 markdown: kramdown
+sass:
+  style: compressed
 
 plugins:
-  - jekyll-feed
   - jekyll-relative-links
-  - jekyll-babel
   - jekyll-readme-index
   - jekyll-sitemap
 
@@ -20,8 +31,7 @@ exclude:
   - .idea
   - docs/backup
   - vendor/
-
-github: "https://github.com/spring-petclinic/spring-petclinic.github.io/blob/master/docs/"
+  - README.md
 
 defaults:
   -
@@ -29,4 +39,3 @@ defaults:
       path: "docs"
     values:
       layout: "docs"
-

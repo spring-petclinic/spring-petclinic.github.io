@@ -1,0 +1,36 @@
+---
+layout: null
+permalink: /llms.txt
+sitemap: false
+---
+# {{ site.title }}
+
+> {{ site.description }}
+
+The Spring PetClinic Community is an independent open-source community (Apache 2.0) maintaining {{ site.data.forks.items | size }} implementations of the classic veterinary clinic reference application (managing owners, pets, visits, and vets). Originally created for Spring Framework in 2003 and organized on GitHub in November 2016, PetClinic serves as a benchmark and learning resource across Spring Boot monoliths, Spring Cloud and Kubernetes microservices, Kotlin, Spring AI, LangChain4j, alternative SQL persistence layers, and modern web, mobile, and terminal UIs.
+
+- Website: {{ '/' | absolute_url }}
+- Live Demo (Spring Boot / GraalVM Native): {{ site.demo_url }}
+- Canonical Repository: https://github.com/spring-projects/spring-petclinic
+- Community GitHub Organization: {{ site.github_org }}
+- GitHub Discussions: {{ site.discussions_url }}
+- Docker Hub: {{ site.dockerhub_url }}
+
+## Site Pages
+
+- [Home]({{ '/' | absolute_url }}): Overview, quick-start terminal commands, multi-interface screenshot gallery, highlighted stacks, architecture diagrams, and 2003-2026 timeline.
+- [All Forks & Tech Stacks]({{ '/docs/forks.html' | absolute_url }}): Filterable catalog of all {{ site.data.forks.items | size }} implementations grouped by domain, with direct anchors and GitHub stars.
+- [Articles, Benchmarks & Guides]({{ '/docs/resources.html' | absolute_url }}): {{ site.data.resources.items | size }} curated community blog posts, talks, JVM startup and energy studies, Kubernetes tutorials, OpenTelemetry guides, and GenAI walkthroughs.
+- [Documentation & Contribute]({{ '/docs/' | absolute_url }}): Documentation hub and guide for proposing a new stack, referencing a fork, or adopting a repository marked Help wanted.
+
+## Implementations & Forks ({{ site.data.forks.items | size }})
+{% for cat in site.data.forks.categories %}{% assign cat_forks = site.data.forks.items | where: "category", cat.id %}
+### {{ cat.label }}
+
+{% for f in cat_forks %}- [{{ f.name }}](https://github.com/{{ f.repo }}){% if f.canonical %} [Canonical]{% elsif f.status == "help_wanted" %} [Help wanted]{% elsif f.status == "legacy" %} [Legacy]{% endif %}: {{ f.description }} (Tags: {{ f.tags | join: ", " }})
+{% endfor %}{% endfor %}
+## Featured Resources
+
+{% assign featured_items = site.data.resources.items | where: "featured", true %}{% for item in featured_items %}- [{{ item.title }}]({{ item.url }}) ({{ item.source }}, {{ item.author }}, {{ item.year }})
+{% endfor %}
+See all {{ site.data.resources.items | size }} curated resources at {{ '/docs/resources.html' | absolute_url }}.

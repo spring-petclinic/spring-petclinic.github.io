@@ -1,24 +1,24 @@
 ---
+title: Page Not Found
+description: "The requested page could not be found on the Spring PetClinic Community website."
 layout: default
+permalink: /404.html
+noindex: true
+sitemap: false
 ---
 
-<style type="text/css" media="screen">
-  .container {
-    margin: 10px auto;
-    max-width: 600px;
-    text-align: center;
-  }
-  h1 {
-    margin: 30px 0;
-    font-size: 4em;
-    line-height: 1;
-    letter-spacing: -1px;
-  }
-</style>
-
-<div class="container">
-  <h1>404</h1>
-
-  <p><strong>Page not found :(</strong></p>
-  <p>The requested page could not be found.</p>
-</div>
+<section class="section" style="padding: 96px 0; text-align: center;">
+  <div class="container" style="max-width: 560px;">
+    <img src="{{ '/images/logo-petclinic.svg' | relative_url }}" alt="Spring PetClinic Community logo" width="64" height="64" style="margin: 0 auto 20px; display: block;">
+    <span class="section-kicker">Error 404</span>
+    <h1 class="section-title" style="margin-bottom: 12px;">Page not found</h1>
+    <p class="section-lead" style="margin: 0 auto 28px;">
+      The page you are looking for may have moved during the site refresh. Use the links below to explore the community forks and resources.
+    </p>
+    <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+      <a class="btn btn-primary" href="{{ '/' | relative_url }}">Back to Home</a>
+      <a class="btn btn-outline-light" href="{{ '/docs/forks.html' | relative_url }}">Browse All Forks</a>
+      <a class="btn btn-outline-light" href="{{ '/docs/resources.html' | relative_url }}">Resources</a>
+    </div>
+  </div>
+</section>

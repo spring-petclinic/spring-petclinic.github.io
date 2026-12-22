@@ -1,61 +1,31 @@
-The Spring PetClinic Community web site
-=======================================
-[![Build Status](https://github.com/spring-petclinic/spring-petclinic.github.io/actions/workflows/pages/pages-build-deployment/badge.svg)](https://github.com/spring-petclinic/spring-petclinic.github.io/actions/workflows/pages/pages-build-deployment)
+# The Spring PetClinic Community Website
 
+Source repository for [spring-petclinic.github.io](https://spring-petclinic.github.io), built with Jekyll and hosted on GitHub Pages.
 
-This GitHub repository contains the Jekyll website of the Spring PetClinic community.
-It is published at [spring-petclinic.github.io](https://spring-petclinic.github.io)
+## Local Development
 
-# Content
-
-## Home
-
-The homepage is `index.html` in the root.
-
-## Docs
-
-Docs live in `/docs` directory.
-
-## Data
-
-The `/data` directory contains recorded terminal session for asciinema.
-
-
-# Contribute
-
-## Jekyll installation
-
-See the GitHub documentation: [Setting up your GitHub Pages site locally with Jekyll](https://help.github.com/articles/setting-up-your-github-pages-site-locally-with-jekyll/)
-
-## Usage
-
-```
-# install dependencies
+```bash
 bundle install
-
-# build Jekyll site
-bundle exec jekyll build
-
-# run your Jekyll site locally
-bundle exec jekyll serve
+bundle exec jekyll serve --livereload
 ```
 
-Preview the local Jekyll site in your web browser at http://localhost:4000.
+Then open [http://localhost:4000](http://localhost:4000).
 
+## Maintaining Content
 
-## Publish
+### Adding or updating a PetClinic fork
+1. Edit [`_data/forks.yml`](_data/forks.yml) and add an entry under `items:` (`name`, `repo`, `category`, `status`, `icon`, `description`, `tags`).
+   - `status`: `active`, `help_wanted`, or `legacy` (`legacy` forks appear only on `/docs/forks.html`, not on the homepage).
+2. Add the technology logo in `images/stacks/` (SVG preferred, or transparent PNG >= 128x128). Official SVGs are easy to grab from [Devicon](https://devicon.dev/), [SVGL](https://svgl.app/), or [Simple Icons](https://simpleicons.org/). The CSS automatically normalizes every icon inside a 48x48 px badge.
+3. The homepage stack explorer, `/docs/forks.html`, JSON-LD structured data, and `/llms.txt` all update automatically from `_data/forks.yml`.
 
-Simply commit your changes and do a git push.
+### Adding an article, talk, or benchmark
+1. Edit [`_data/resources.yml`](_data/resources.yml) and add an entry under `items:` (`title`, `url`, `author`, `source`, `year`, `topic`, `lang`, `featured`).
+2. Entries are automatically grouped by topic and sorted newest-first on `/docs/resources.html`.
 
+### Optional Cookie-Free Analytics (Umami Cloud)
+Set `umami_website_id` in [`_config.yml`](_config.yml) with your [Umami Cloud](https://cloud.umami.is) website ID. When left blank, no analytics script is loaded.
 
-## Upgrade
+## License
 
-To updating the GitHub Pages gem:
-```
-bundle update github-pages
-```
-
-
-# Website preview
-
-![Website screenshot](images/screenshot-website.png)
+Apache License 2.0. Spring, Spring Boot, Spring Framework, Spring Cloud, and Spring AI are trademarks of Broadcom Inc. and/or its subsidiaries.

@@ -1,0 +1,327 @@
+categories:
+  - id: core
+    label: "Core & Languages"
+    description: "Official Spring Boot reference, classic Spring Framework, Kotlin, and Quarkus compatibility extensions."
+  - id: cloud
+    label: "Microservices & Cloud"
+    description: "Distributed Spring Cloud, Kubernetes-native Helm charts, Spring Modulith, service mesh, and reactive architectures."
+  - id: ai
+    label: "GenAI & Chatbots"
+    description: "Veterinary assistant chatbots powered by LLMs, RAG, vector stores, and tool calling."
+  - id: data
+    label: "API & Persistence"
+    description: "Headless REST/OpenAPI, GraphQL, and alternative SQL persistence layers (Spring Data JDBC, jOOQ)."
+  - id: ui
+    label: "Web, Mobile & TUI Frontends"
+    description: "Modern SPAs, server-driven HTML, 100% Java UI, cross-platform mobile, and keyboard-driven terminal UI."
+
+items:
+  # =========================================================================
+  # CORE & LANGUAGES
+  # =========================================================================
+  - name: spring-petclinic
+    repo: spring-projects/spring-petclinic
+    category: core
+    status: active
+    canonical: true
+    featured: true
+    icon: icon-spring-boot.svg
+    description: "Canonical official version of Spring PetClinic built with Spring Boot, Spring MVC, Thymeleaf, and Spring Data JPA."
+    tags:
+      - Spring Boot
+      - Thymeleaf
+      - Spring Data JPA
+
+  - name: spring-framework-petclinic
+    repo: spring-petclinic/spring-framework-petclinic
+    category: core
+    status: active
+    featured: false
+    icon: icon-spring-framework.svg
+    description: "Pure Spring Framework application (without Boot) showcasing XML and Java configuration, JSP pages, and 3 persistence layers: JDBC, JPA, and Spring Data JPA."
+    tags:
+      - Spring Framework
+      - JSP
+      - JDBC / JPA
+
+  - name: spring-petclinic-kotlin
+    repo: spring-petclinic/spring-petclinic-kotlin
+    category: core
+    status: active
+    featured: true
+    icon: icon-kotlin.svg
+    description: "Idiomatic Kotlin implementation of the official Spring PetClinic built with Gradle."
+    tags:
+      - Kotlin
+      - Gradle
+      - Spring Boot
+
+  - name: quarkus-spring-petclinic
+    repo: arey/quarkus-spring-petclinic
+    category: core
+    status: active
+    featured: false
+    icon: icon-quarkus.svg
+    description: "Quarkus implementation of Spring PetClinic leveraging Spring compatibility extensions provided by Quarkus."
+    tags:
+      - Quarkus
+      - Spring Extensions
+
+  # =========================================================================
+  # MICROSERVICES & CLOUD
+  # =========================================================================
+  - name: spring-petclinic-microservices
+    repo: spring-petclinic/spring-petclinic-microservices
+    category: cloud
+    status: active
+    featured: true
+    icon: icon-spring-cloud.png
+    description: "Distributed version built with Spring Cloud Gateway, Eureka, Config Server, Kubernetes-native Helm charts, Spring AI genai-service, Zipkin, Prometheus, and Grafana."
+    tags:
+      - Spring Cloud
+      - Kubernetes / Helm
+      - Spring AI
+      - Observability
+
+  - name: spring-petclinic-modulith
+    repo: spring-petclinic/spring-petclinic-modulith
+    category: cloud
+    status: active
+    featured: true
+    icon: icon-spring-modulith.png
+    description: "Modular Spring Boot application showcasing Domain-Driven Design, event-driven architecture, and verified module boundaries with Spring Modulith."
+    tags:
+      - Spring Modulith
+      - DDD
+      - Event-Driven
+
+  - name: spring-petclinic-reactive
+    repo: spring-petclinic/spring-petclinic-reactive
+    category: cloud
+    status: help_wanted
+    featured: false
+    icon: icon-cassandra.svg
+    description: "Reactive non-blocking version of Spring PetClinic built with Spring WebFlux and Apache Cassandra."
+    tags:
+      - Spring WebFlux
+      - Apache Cassandra
+      - Reactive
+
+  - name: spring-petclinic-istio
+    repo: spring-petclinic/spring-petclinic-istio
+    category: cloud
+    status: help_wanted
+    featured: false
+    icon: icon-istio.svg
+    description: "Spring PetClinic microservices packaged and configured to run on an Istio service mesh."
+    tags:
+      - Istio
+      - Service Mesh
+      - Kubernetes
+
+  - name: spring-petclinic-cloud
+    repo: spring-petclinic/spring-petclinic-cloud
+    category: cloud
+    status: legacy
+    featured: false
+    icon: icon-kubernetes.svg
+    description: "Historical Cloud Foundry and Kubernetes fork. For up-to-date Kubernetes and Helm deployments, use spring-petclinic-microservices instead."
+    tags:
+      - Cloud Foundry
+      - Kubernetes
+
+  # =========================================================================
+  # GENAI & CHATBOTS
+  # =========================================================================
+  - name: spring-petclinic-ai
+    repo: spring-petclinic/spring-petclinic-ai
+    category: ai
+    status: active
+    featured: true
+    icon: icon-spring-ai.svg
+    description: "Spring PetClinic augmented with a veterinary assistant chatbot powered by Spring AI, vector stores, and OpenAI or Ollama."
+    tags:
+      - Spring AI
+      - Vector Store
+      - OpenAI / Ollama
+
+  - name: spring-petclinic-langchain4j
+    repo: spring-petclinic/spring-petclinic-langchain4j
+    category: ai
+    status: active
+    featured: true
+    icon: icon-langchain4j.png
+    description: "Spring PetClinic with a RAG-powered chatbot using LangChain4j, embeddings, tool calling, OpenAI, and local Ollama models."
+    tags:
+      - LangChain4j
+      - RAG
+      - OpenAI / Ollama
+
+  # =========================================================================
+  # API & PERSISTENCE
+  # =========================================================================
+  - name: spring-petclinic-rest
+    repo: spring-petclinic/spring-petclinic-rest
+    category: data
+    status: active
+    featured: true
+    icon: icon-openapi.svg
+    description: "Headless REST API backend with OpenAPI/Swagger documentation (Springdoc) and JDBC, JPA, and Spring Data JPA persistence profiles."
+    tags:
+      - REST API
+      - OpenAPI / Swagger
+      - Spring MVC
+
+  - name: spring-petclinic-data-jdbc
+    repo: spring-petclinic/spring-petclinic-data-jdbc
+    category: data
+    status: active
+    featured: false
+    icon: icon-spring-data.svg
+    description: "Spring Boot PetClinic with domain and persistence layer implemented using Spring Data JDBC instead of Hibernate/JPA."
+    tags:
+      - Spring Data JDBC
+      - SQL
+
+  - name: spring-petclinic-jooq
+    repo: spring-petclinic/spring-petclinic-jooq
+    category: data
+    status: active
+    featured: false
+    icon: icon-jooq.png
+    description: "Spring PetClinic with type-safe SQL persistence built with jOOQ and compile-time code generation."
+    tags:
+      - jOOQ
+      - Type-Safe SQL
+
+  - name: spring-petclinic-graphql
+    repo: spring-petclinic/spring-petclinic-graphql
+    category: data
+    status: help_wanted
+    featured: false
+    icon: icon-graphql.svg
+    description: "GraphQL implementation combining Spring for GraphQL on the backend with a React Apollo TypeScript client."
+    tags:
+      - Spring for GraphQL
+      - React Apollo
+      - TypeScript
+
+  # =========================================================================
+  # WEB, MOBILE & TUI FRONTENDS
+  # =========================================================================
+  - name: spring-petclinic-angular
+    repo: spring-petclinic/spring-petclinic-angular
+    category: ui
+    status: active
+    featured: true
+    icon: icon-angular.svg
+    description: "Modern Angular TypeScript frontend consuming the spring-petclinic-rest backend."
+    tags:
+      - Angular
+      - TypeScript
+      - SPA
+
+  - name: spring-petclinic-vue
+    repo: spring-petclinic/spring-petclinic-vue
+    category: ui
+    status: active
+    featured: false
+    icon: icon-vue.svg
+    description: "Vue.js 3 TypeScript frontend connecting to the spring-petclinic-rest API."
+    tags:
+      - Vue 3
+      - TypeScript
+      - SPA
+
+  - name: spring-petclinic-flutter
+    repo: spring-petclinic/spring-petclinic-flutter
+    category: ui
+    status: active
+    featured: false
+    icon: icon-flutter.svg
+    description: "Cross-platform Flutter frontend for Android and Web backed by spring-petclinic-rest."
+    tags:
+      - Flutter
+      - Dart
+      - Mobile & Web
+
+  - name: spring-petclinic-terminal
+    repo: spring-petclinic/spring-petclinic-terminal
+    category: ui
+    status: active
+    featured: true
+    icon: icon-tamboui.svg
+    description: "Keyboard-driven Terminal UI (TUI) fork replacing the web interface with TamboUI."
+    tags:
+      - TamboUI
+      - Terminal TUI
+      - Java
+
+  - name: spring-petclinic-vaadin-flow
+    repo: spring-petclinic/spring-petclinic-vaadin-flow
+    category: ui
+    status: active
+    featured: false
+    icon: icon-vaadin.png
+    description: "Vaadin Flow implementation built 100% in Java without writing HTML or JavaScript."
+    tags:
+      - Vaadin Flow
+      - 100% Java UI
+
+  - name: spring-petclinic-hilla
+    repo: spring-petclinic/spring-petclinic-hilla
+    category: ui
+    status: active
+    featured: false
+    icon: icon-hilla.svg
+    description: "Hilla (formerly Vaadin Fusion) implementation pairing a Spring Boot backend with a reactive TypeScript frontend."
+    tags:
+      - Hilla
+      - TypeScript
+      - Lit
+
+  - name: spring-petclinic-reactjs
+    repo: spring-petclinic/spring-petclinic-reactjs
+    category: ui
+    status: help_wanted
+    featured: false
+    icon: icon-react.svg
+    description: "React and TypeScript frontend integrated with a Spring Boot and Spring Data JPA backend."
+    tags:
+      - React
+      - TypeScript
+      - Spring Boot
+
+  - name: spring-petclinic-htmx
+    repo: spring-petclinic/spring-petclinic-htmx
+    category: ui
+    status: help_wanted
+    featured: false
+    icon: icon-htmx.svg
+    description: "Hypermedia-driven interactive version of Spring PetClinic built with HTMX and Thymeleaf."
+    tags:
+      - HTMX
+      - Thymeleaf
+      - Spring Boot
+
+  - name: spring-petclinic-mustache
+    repo: spring-petclinic/spring-petclinic-mustache
+    category: ui
+    status: help_wanted
+    featured: false
+    icon: icon-mustache.png
+    description: "Classic Spring PetClinic rendering views with logic-less Mustache templates."
+    tags:
+      - Mustache
+      - Templates
+
+  - name: spring-petclinic-angularjs
+    repo: spring-petclinic/spring-petclinic-angularjs
+    category: ui
+    status: legacy
+    featured: false
+    icon: icon-angularjs.svg
+    description: "Historical AngularJS 1.x and Spring Boot 2 implementation kept for reference."
+    tags:
+      - AngularJS 1
+      - Spring Boot 2

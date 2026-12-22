@@ -1,27 +1,36 @@
 ---
 layout: default
 ---
-
-<div id="docs" class="site-width">
-
-  <div class="docs-menu">
-
-    {% include docs-project-menu.html project=currentProject tag=currentVersion %}
-
-    <div class="docs-menu-filler"></div>
-
-  </div>
-
-  <div class="docs-content">
-
-    <div class="docs-actions">
-
-      <a class="mdl-button mdl-js-button mdl-button--raised mdl-button--accent" href="{{site.github}}{{page.name}}">Edit on Github</a>
-
+<section class="page-banner">
+  <svg class="page-banner-geo" viewBox="0 0 1440 240" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+    <polygon points="1220,-20 1480,-20 1480,155 1350,155 1220,55" fill="#80EA6E" fill-opacity="0.88"/>
+    <polygon points="1350,-20 1480,-20 1480,115 1350,115" fill="#6DB33F"/>
+    <path d="M1070 -30 H1210 Q1232 -30 1244 -11 L1312 108 Q1324 127 1312 146 L1244 265 Q1232 284 1210 284 H1070 Q1048 284 1036 265 L968 146 Q956 127 968 108 L1036 -11 Q1048 -30 1070 -30 Z" fill="#ffffff" fill-opacity="0.52" stroke="#6DB33F" stroke-opacity="0.22" stroke-width="1.5"/>
+    <polygon points="-30,130 85,250 -30,250" fill="#6DB33F" fill-opacity="0.85"/>
+    <polygon points="-30,185 145,250 -30,250" fill="#80EA6E" fill-opacity="0.72"/>
+  </svg>
+  <div class="container page-banner-inner">
+    <div>
+      <nav class="page-breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="{{ '/' | relative_url }}">Home</a></li>
+          {% if page.title and page.title != "Documentation" %}
+          <li><a href="{{ '/docs/' | relative_url }}">Docs</a></li>
+          <li aria-current="page">{{ page.title }}</li>
+          {% else %}
+          <li aria-current="page">Docs</li>
+          {% endif %}
+        </ol>
+      </nav>
+      <h1>{{ page.heading | default: page.title }}</h1>
+      {% if page.subtitle %}<p>{{ page.subtitle }}</p>{% endif %}
     </div>
-
-    {{ content }}
-
+    {% if page.edit_path %}
+      <a class="btn btn-hero-secondary btn-sm" href="https://github.com/spring-petclinic/spring-petclinic.github.io/edit/master/{{ page.edit_path }}" target="_blank" rel="noopener noreferrer">{{ page.edit_label | default: "Edit on GitHub" }}</a>
+    {% else %}
+      <a class="btn btn-hero-secondary btn-sm" href="{{ site.github }}{{ page.name }}" target="_blank" rel="noopener noreferrer">Edit on GitHub</a>
+    {% endif %}
   </div>
+</section>
 
-</div>
+{{ content }}
