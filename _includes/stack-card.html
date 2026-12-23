@@ -4,33 +4,33 @@
 {% assign search_blob = f.name | append: " " | append: f.description | append: " " | append: f.tags | join: " " %}
 <article{% if include.context == 'docs' %} id="{{ f.name | slugify }}"{% endif %} class="stack-card{% if f.status != 'active' %} is-muted{% endif %}"
   {% if include.context == 'home' %}data-home-stack="{{ f.category }}" data-featured="{% if f.featured %}true{% else %}false{% endif %}"{% else %}data-fork-item data-search="{{ search_blob | escape }}"{% endif %}>
-  <div>
-    <div class="stack-card-top">
-      <div class="stack-icon-box" title="{{ f.tags | first }}">
-        {% if f.icon and f.icon != "" %}
-          <img src="{{ '/images/stacks/' | append: f.icon | relative_url }}" alt="" width="34" height="34" loading="lazy" decoding="async">
-        {% else %}
-          <span class="stack-icon-fallback">{{ f.name | remove: "spring-petclinic-" | slice: 0, 2 | upcase }}</span>
+  <div class="stack-card-top">
+    <div class="stack-icon-box" title="{{ f.tags | first }}">
+      {% if f.icon and f.icon != "" %}
+        <img src="{{ '/images/stacks/' | append: f.icon | relative_url }}" alt="" width="34" height="34" loading="lazy" decoding="async">
+      {% else %}
+        <span class="stack-icon-fallback">{{ f.name | remove: "spring-petclinic-" | slice: 0, 2 | upcase }}</span>
+      {% endif %}
+    </div>
+    <div class="stack-head-meta">
+      <h3 class="stack-name">
+        <a href="{{ repo_url }}" target="_blank" rel="noopener noreferrer">{{ f.name }}</a>
+      </h3>
+      {% if f.canonical or f.status == "help_wanted" or f.status == "legacy" %}
+      <div class="stack-badges">
+        {% if f.canonical %}
+          <span class="badge badge-canonical">Canonical</span>
+        {% endif %}
+        {% if f.status == "help_wanted" %}
+          <a class="badge badge-help" href="{{ issues_url }}" target="_blank" rel="noopener noreferrer" title="Contributions to refresh this fork are welcome">Help wanted</a>
+        {% elsif f.status == "legacy" %}
+          <span class="badge badge-legacy">Legacy</span>
         {% endif %}
       </div>
-      <div class="stack-head-meta">
-        <h3 class="stack-name">
-          <a href="{{ repo_url }}" target="_blank" rel="noopener noreferrer">{{ f.name }}</a>
-        </h3>
-        <div class="stack-badges">
-          {% if f.canonical %}
-            <span class="badge badge-canonical">Canonical</span>
-          {% endif %}
-          {% if f.status == "help_wanted" %}
-            <a class="badge badge-help" href="{{ issues_url }}" target="_blank" rel="noopener noreferrer" title="Contributions to refresh this fork are welcome">Help wanted</a>
-          {% elsif f.status == "legacy" %}
-            <span class="badge badge-legacy">Legacy</span>
-          {% endif %}
-        </div>
-      </div>
+      {% endif %}
     </div>
-    <p class="stack-desc" style="margin-top: 12px;">{{ f.description }}</p>
   </div>
+  <p class="stack-desc">{{ f.description }}</p>
 
   <div class="stack-card-foot">
     <div class="tag-list">
