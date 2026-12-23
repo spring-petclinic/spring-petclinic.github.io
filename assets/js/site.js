@@ -98,12 +98,20 @@
 
   // 3. Homepage Stack Category Filter (default: Highlights 9)
   var homeFilters = document.querySelectorAll("[data-home-cat]");
+  var homeGrid = document.getElementById("home-stack-grid");
+  var extraStacksTpl = document.getElementById("home-extra-stacks");
   var homeCards = document.querySelectorAll("[data-home-stack]");
   var homeCount = document.getElementById("home-stack-count");
+  var extraStacksHydrated = false;
   if (homeFilters.length && homeCards.length) {
     homeFilters.forEach(function (btn) {
       btn.addEventListener("click", function () {
         var cat = btn.getAttribute("data-home-cat");
+        if (cat !== "highlights" && !extraStacksHydrated && homeGrid && extraStacksTpl) {
+          homeGrid.appendChild(extraStacksTpl.content.cloneNode(true));
+          extraStacksHydrated = true;
+          homeCards = homeGrid.querySelectorAll("[data-home-stack]");
+        }
         homeFilters.forEach(function (b) {
           b.classList.toggle("is-active", b === btn);
         });
