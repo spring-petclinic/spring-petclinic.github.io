@@ -215,11 +215,18 @@ last_modified_at: 2026-12-22
       <span id="home-stack-count" class="category-count">{{ highlight_forks | size }} highlighted stacks</span>
     </div>
 
-    <div class="stack-grid">
-      {% for fork in home_forks %}
+    <div id="home-stack-grid" class="stack-grid">
+      {% for fork in highlight_forks %}
         {% include stack-card.html fork=fork context="home" show_stars=false %}
       {% endfor %}
     </div>
+    <template id="home-extra-stacks">
+      {% for fork in home_forks %}
+        {% unless fork.featured %}
+          {% include stack-card.html fork=fork context="home" show_stars=false %}
+        {% endunless %}
+      {% endfor %}
+    </template>
   </div>
 </section>
 
