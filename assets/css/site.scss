@@ -702,8 +702,7 @@ code {
   padding: 18px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
   box-shadow: var(--shadow-sm);
   transition: border-color 160ms ease, box-shadow 160ms ease, transform 140ms ease;
 }
@@ -840,6 +839,7 @@ code {
   align-items: flex-end;
   justify-content: space-between;
   gap: 10px;
+  margin-top: auto;
   padding-top: 12px;
   border-top: 1px solid #f1f5f9;
 }
