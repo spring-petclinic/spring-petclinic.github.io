@@ -1548,3 +1548,95 @@ code {
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================================================
+   PRINT STYLESHEET (RWEB_0031)
+   ========================================================================= */
+@media print {
+  @page {
+    margin: 1.5cm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11pt;
+    line-height: 1.45;
+  }
+
+  .site-nav,
+  .mobile-menu,
+  .lightbox,
+  .easter-toast,
+  .hero-geo-bauhaus,
+  .page-banner-geo,
+  .hero-ctas,
+  .filter-bar,
+  .seg-tabs,
+  .copy-btn,
+  .terminal-tabs,
+  .term-dots,
+  .page-banner .btn,
+  .section-header .btn,
+  .footer-links {
+    display: none !important;
+  }
+
+  .hero,
+  .section,
+  .section-sage,
+  .section-bento,
+  .page-banner,
+  .site-footer {
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 16pt 0 !important;
+    border: 0 !important;
+  }
+
+  .container {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .bento-tile,
+  .bento-tile-dark,
+  .terminal-card,
+  .terminal-head,
+  .terminal-body,
+  .stack-card,
+  .stat-pill {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+  }
+
+  .terminal-body span,
+  .bento-tile-dark *,
+  .site-footer * {
+    color: #000000 !important;
+  }
+
+  a {
+    color: #000000 !important;
+    text-decoration: underline;
+  }
+
+  h1, h2, h3, h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .stack-card,
+  .bento-tile,
+  .terminal-card,
+  pre,
+  blockquote,
+  table,
+  tr,
+  img {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
