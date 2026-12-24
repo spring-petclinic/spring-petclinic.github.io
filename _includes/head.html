@@ -54,11 +54,7 @@
     {% endfor %}
   {% endif %}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  {% assign gfonts_url = "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Open+Sans:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" %}
-  <link rel="preload" as="style" href="{{ gfonts_url }}" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="{{ gfonts_url }}"></noscript>
+  <link rel="preload" as="font" type="font/woff2" href="{{ '/assets/fonts/plus-jakarta-sans-latin.woff2' | relative_url }}" crossorigin>
 
   {% include jsonld.html %}
   {% include analytics.html %}
